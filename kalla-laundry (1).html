@@ -1,0 +1,3697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIA Kalla Laundry — Prototipe Sistem Informasi Akuntansi</title>
+  <style>
+    :root {
+      --green-dark: #256f1c;
+      --green-mid: #63a832;
+      --green-light: #b6d957;
+      --green-soft: #eef6de;
+      --yellow-btn: #ffc400;
+      --yellow-btn-hover: #eab300;
+      --bg-page: #f3f5f2;
+      --bg-card: #ffffff;
+      --border-card: #d5dcd3;
+      --text-main: #1b221a;
+      --text-muted: #5d675c;
+      --danger: #c62828;
+      --danger-bg: #ffebee;
+      --success: #2e7d32;
+      --success-bg: #e8f5e9;
+      --warn: #b26a00;
+      --warn-bg: #fff3cd;
+      --teal: #0b6b63;
+      --orange: #ef7d00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, var(--green-dark), var(--green-mid), #9cc94e);
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .role-badge {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-info {
+      font-size: 0.82rem;
+      background: rgba(0, 0, 0, 0.16);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      padding: 6px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background 0.2s;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .auth-wrapper {
+      min-height: calc(100vh - 56px);
+      background: linear-gradient(135deg, #f3f2d6 0%, #ffffff 50%, #cce8dc 100%);
+      padding: 28px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .auth-grid {
+      width: 100%;
+      max-width: 920px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-card);
+    }
+
+    .auth-card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .auth-subtitle {
+      color: var(--green-dark);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .demo-box {
+      width: 100%;
+      max-width: 920px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+
+    .demo-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .demo-btn {
+      text-align: left;
+      background: var(--green-soft);
+      border: 1px solid #c3db96;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .demo-btn:hover {
+      background: #e1f0c4;
+      transform: translateY(-1px);
+    }
+
+    .demo-btn strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.9rem;
+    }
+
+    .demo-btn span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - 56px);
+    }
+
+    .sidebar {
+      width: 228px;
+      background: var(--green-light);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--green-dark);
+      font-weight: 700;
+      padding: 4px 10px 14px;
+      border-bottom: 1px solid rgba(37, 111, 28, 0.2);
+      margin-bottom: 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #162213;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .nav-item.active {
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 24px 28px;
+      overflow-x: auto;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #dfe5dd;
+    }
+
+    .page-header h1 {
+      font-size: 1.52rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: #d9e0e6;
+      padding: 5px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: #36413b;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      border-bottom: 2px solid var(--green-dark);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #edf1ec;
+    }
+
+    .card-header h3 {
+      font-size: 1.1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .stat-value.teal { color: var(--teal); }
+    .stat-value.orange { color: var(--orange); }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #bfc7be;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green-mid);
+    }
+
+    .form-control[readonly] {
+      background: #f0f3ef;
+      color: #36413b;
+    }
+
+    .locked-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .locked-card {
+      background: #eef2ed;
+      border: 1px solid #cfd7cd;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.82rem;
+    }
+
+    .locked-card strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      color: #1b221a;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--yellow-btn);
+      color: #111111;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--yellow-btn-hover);
+    }
+
+    .btn-secondary {
+      background: #e4e9e2;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #d5ddd2;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e4e9e2;
+    }
+
+    th {
+      background: #f6f8f5;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-neutral { background: #eceff1; color: #455a64; }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.87rem;
+    }
+
+    .alert-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #ef9a9a; }
+    .alert-info { background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; }
+    .alert-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #ffe082; }
+    .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #a5d6a7; }
+
+    .service-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .service-card {
+      border: 2px solid var(--border-card);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .service-card.selected {
+      border-color: var(--green-dark);
+      background: var(--green-soft);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eef1ec;
+      font-size: 0.9rem;
+    }
+
+    .order-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e7e0;
+      border-radius: 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .order-list-item.active {
+      border-color: var(--green-dark);
+      background: var(--green-soft);
+    }
+
+    .mini-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .mini-step-pill {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .pill-done { background: #c5e1a5; color: #1b5e20; }
+    .pill-active { background: #ffe082; color: #8d5300; }
+    .pill-wait { background: #eceff1; color: #607d8b; }
+
+    .v-stepper {
+      list-style: none;
+      margin: 10px 0 16px;
+    }
+
+    .v-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0 9px 26px;
+      position: relative;
+      border-bottom: 1px dashed #e6ebe4;
+      font-size: 0.91rem;
+    }
+
+    .v-step::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #cfd8dc;
+    }
+
+    .v-step.done::before { background: #7cb342; }
+    .v-step.active::before { background: #ffa000; box-shadow: 0 0 0 4px #fff3cd; }
+
+    .h-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 6px;
+    }
+
+    .h-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 72px;
+      text-align: center;
+      position: relative;
+    }
+
+    .h-step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #ffffff;
+      background: #b0bec5;
+      margin-bottom: 6px;
+    }
+
+    .h-step.done .h-step-circle { background: var(--teal); }
+    .h-step.active .h-step-circle { background: #ffa000; box-shadow: 0 0 0 4px #fff3cd; }
+
+    .h-step-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .h-step-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .receipt-box {
+      border: 1.5px dashed #9cb397;
+      border-radius: 12px;
+      padding: 16px;
+      background: #fbfdfb;
+    }
+
+    .receipt-code {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .qr-sim {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 10px;
+      border: 2px solid #1b221a;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 4px;
+      background: #ffffff;
+    }
+
+    .qr-cell { background: #1b221a; }
+    .qr-cell.w { background: #ffffff; }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #e0e6de;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      background: #fbfdfb;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .check-item input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--teal);
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 24px;
+      height: 200px;
+      padding: 20px 16px 8px;
+      border-left: 2px dashed #90a4ae;
+      border-bottom: 2px solid #90a4ae;
+      margin-top: 10px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      max-width: 150px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-rect {
+      width: 70%;
+      border-radius: 8px 8px 0 0;
+      min-height: 6px;
+      transition: height 0.3s;
+    }
+
+    .bar-label {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #1b221a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.success { border-left: 4px solid #66bb6a; }
+    .toast.error { border-left: 4px solid #ef5350; }
+
+    @media (max-width: 1024px) {
+      .three-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+      .locked-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; padding: 10px; }
+      .sidebar-brand { width: 100%; padding-bottom: 8px; }
+      .nav-item { width: auto; padding: 8px 12px; font-size: 0.84rem; }
+      .sidebar-footer { width: 100%; flex-direction: row; margin-top: 4px; padding-top: 8px; }
+      .main-content { padding: 16px; }
+    }
+
+    @media print {
+      .top-bar, .sidebar, .no-print, .tabs, .toast-container { display: none !important; }
+      .main-content { padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    const DB_STORAGE_KEY = "sia_kalla_laundry_db_final";
+    const AUDIT_LOG_KEY = "sia_kalla_laundry_audit_final";
+    const SESSION_KEY = "sia_kalla_laundry_session_final";
+    const LOGIN_GUARD_KEY = "sia_kalla_laundry_guard_final";
+
+    function hashPassword(plain) {
+      let hash = 2166136261;
+      for (let i = 0; i < plain.length; i++) {
+        hash ^= plain.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return "h_" + (hash >>> 0).toString(16);
+    }
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function localISODate(dateObj = new Date()) {
+      return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+    }
+
+    function localISODateTime(dateObj = new Date()) {
+      return `${localISODate(dateObj)}T${pad2(dateObj.getHours())}:${pad2(dateObj.getMinutes())}:${pad2(dateObj.getSeconds())}`;
+    }
+
+    function addDaysLocal(dateObj, days) {
+      const d = new Date(dateObj.getTime());
+      d.setDate(d.getDate() + Number(days || 0));
+      return d;
+    }
+
+    function formatRupiah(num) {
+      return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function formatTanggal(isoStr, withWeekday = false) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      const opts = { day: "numeric", month: "short", year: "numeric" };
+      if (withWeekday) opts.weekday = "short";
+      return d.toLocaleDateString("id-ID", opts);
+    }
+
+    function formatWaktuLengkap(isoStr) {
+      if (!isoStr) return "-";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatPeriodeLabel(ym) {
+      if (!ym || ym === "ALL") return "Semua Periode";
+      const [y, m] = ym.split("-");
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      return d.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+    }
+
+    function createSeedDatabase() {
+      return {
+        pemilik: [
+          { id_pemilik: 1, nama_pemilik: "Ibu Kalla", no_hp: "081122334455", username: "pemilik", kata_sandi: hashPassword("pemilik123") }
+        ],
+        usaha: [
+          { id_usaha: 1, id_pemilik: 1, nama_usaha: "Kalla Laundry", alamat: "Jl. Banjarsari No. 15, Tembalang, Semarang", no_telp: "081122334455" }
+        ],
+        admin_kasir: [
+          { id_admin: 1, id_usaha: 1, nama_admin: "Dewi", no_hp: "081299887766", username: "admin", kata_sandi: hashPassword("admin123"), aktif: true }
+        ],
+        karyawan: [
+          { id_karyawan: 1, id_usaha: 1, nama_karyawan: "Budi", no_hp: "081355667788", tarif_upah_per_kg: 0, username: "budi", kata_sandi: hashPassword("karyawan123"), posisi: "Tukang Cuci", aktif: true },
+          { id_karyawan: 2, id_usaha: 1, nama_karyawan: "Rina", no_hp: "081344556677", tarif_upah_per_kg: 5000, username: "rina", kata_sandi: hashPassword("karyawan123"), posisi: "Tukang Gosok", aktif: true }
+        ],
+        pelanggan: [
+          { id_pelanggan: 1, id_usaha: 1, nama_pelanggan: "Sari Wulandari", no_hp: "081234567890", alamat: "Jl. Singosari 1 No. 11, Semarang", email: "sari@gmail.com", kata_sandi: hashPassword("pelanggan123") },
+          { id_pelanggan: 2, id_usaha: 1, nama_pelanggan: "Andi Pratama", no_hp: "081987654321", alamat: "Jl. Tirto Agung No. 8, Semarang", email: "andi@gmail.com", kata_sandi: hashPassword("pelanggan123") }
+        ],
+        layanan: [
+          { id_layanan: 1, id_usaha: 1, nama_layanan: "Reguler", tarif_per_kg: 7000, estimasi_hari: 3 },
+          { id_layanan: 2, id_usaha: 1, nama_layanan: "Ekspres", tarif_per_kg: 12000, estimasi_hari: 1 }
+        ],
+        tahap: [
+          { id_tahap: 1, nama_tahap: "Sortir", urutan_tahap: 1 },
+          { id_tahap: 2, nama_tahap: "Cuci", urutan_tahap: 2 },
+          { id_tahap: 3, nama_tahap: "Kering", urutan_tahap: 3 },
+          { id_tahap: 4, nama_tahap: "Setrika", urutan_tahap: 4 },
+          { id_tahap: 5, nama_tahap: "Packing", urutan_tahap: 5 }
+        ],
+        pesanan: [
+          { id_pesanan: 1, id_pelanggan: 2, id_layanan: 2, tgl_pesanan: "2026-12-02T09:00:00", status_pesanan: "Diserahkan", tgl_serah: "2026-12-03T16:00:00" },
+          { id_pesanan: 2, id_pelanggan: 1, id_layanan: 1, tgl_pesanan: "2026-12-05T09:15:00", status_pesanan: "Siap diserahkan", tgl_serah: null },
+          { id_pesanan: 3, id_pelanggan: 1, id_layanan: 1, tgl_pesanan: "2026-12-10T09:30:00", status_pesanan: "Diproses", tgl_serah: null },
+          { id_pesanan: 4, id_pelanggan: 2, id_layanan: 2, tgl_pesanan: "2026-12-12T08:45:00", status_pesanan: "Pra-pesanan", tgl_serah: null }
+        ],
+        transaksi: [
+          { id_transaksi: 1, id_pesanan: 1, id_admin: 1, tgl_terima: "2026-12-02T09:30:00", berat_kg: 5.0, jumlah_potong: 20, detail_cucian: "Kemeja: 10, Celana: 10", estimasi_selesai: "2026-12-03T09:30:00", total_biaya: 60000 },
+          { id_transaksi: 2, id_pesanan: 2, id_admin: 1, tgl_terima: "2026-12-05T09:45:00", berat_kg: 6.0, jumlah_potong: 24, detail_cucian: "Kemeja: 8, Kaos: 10, Celana: 6", estimasi_selesai: "2026-12-08T09:45:00", total_biaya: 42000 },
+          { id_transaksi: 3, id_pesanan: 3, id_admin: 1, tgl_terima: "2026-12-10T10:00:00", berat_kg: 4.5, jumlah_potong: 18, detail_cucian: "Kemeja: 6, Kaos: 8, Celana: 4", estimasi_selesai: "2026-12-13T10:00:00", total_biaya: 31500 }
+        ],
+        e_receipt: [
+          { id_receipt: 1, id_transaksi: 1, nomor_receipt: "RC-0001", tgl_terbit: "2026-12-02T09:32:00", catatan_kondisi: "Normal — Tidak ada noda berat" },
+          { id_receipt: 2, id_transaksi: 2, nomor_receipt: "RC-0002", tgl_terbit: "2026-12-05T09:47:00", catatan_kondisi: "Normal — Kancing lengkap" },
+          { id_receipt: 3, id_transaksi: 3, nomor_receipt: "RC-0003", tgl_terbit: "2026-12-10T10:02:00", catatan_kondisi: "Berisiko luntur — Kaos merah baru berisiko luntur" }
+        ],
+        pembayaran: [
+          { id_pembayaran: 1, id_transaksi: 1, id_admin: 1, tgl_bayar: "2026-12-03T16:00:00", jumlah_bayar: 60000, metode_bayar: "QRIS", nomor_nota_lunas: "NL-0001" }
+        ],
+        status_pengerjaan: [
+          { id_status: 1, id_pesanan: 1, id_tahap: 1, id_karyawan: 1, status_tahap: "Selesai", kg_selesai: 5.0, tgl_update: "2026-12-02T10:30:00" },
+          { id_status: 2, id_pesanan: 1, id_tahap: 2, id_karyawan: 1, status_tahap: "Selesai", kg_selesai: 5.0, tgl_update: "2026-12-02T12:00:00" },
+          { id_status: 3, id_pesanan: 1, id_tahap: 3, id_karyawan: 1, status_tahap: "Selesai", kg_selesai: 5.0, tgl_update: "2026-12-02T14:00:00" },
+          { id_status: 4, id_pesanan: 1, id_tahap: 4, id_karyawan: 2, status_tahap: "Selesai", kg_selesai: 5.0, tgl_update: "2026-12-03T08:30:00" },
+          { id_status: 5, id_pesanan: 1, id_tahap: 5, id_karyawan: 2, status_tahap: "Selesai", kg_selesai: 5.0, tgl_update: "2026-12-03T09:15:00" },
+          { id_status: 6, id_pesanan: 2, id_tahap: 1, id_karyawan: 1, status_tahap: "Selesai", kg_selesai: 6.0, tgl_update: "2026-12-05T11:00:00" },
+          { id_status: 7, id_pesanan: 2, id_tahap: 2, id_karyawan: 1, status_tahap: "Selesai", kg_selesai: 6.0, tgl_update: "2026-12-05T13:30:00" },
+          { id_status: 8, id_pesanan: 2, id_tahap: 3, id_karyawan: 1, status_tahap: "Selesai", kg_selesai: 6.0, tgl_update: "2026-12-06T09:00:00" },
+          { id_status: 9, id_pesanan: 2, id_tahap: 4, id_karyawan: 2, status_tahap: "Selesai", kg_selesai: 6.0, tgl_update: "2026-12-07T10:30:00" },
+          { id_status: 10, id_pesanan: 2, id_tahap: 5, id_karyawan: 2, status_tahap: "Selesai", kg_selesai: 6.0, tgl_update: "2026-12-07T14:00:00" },
+          { id_status: 11, id_pesanan: 3, id_tahap: 1, id_karyawan: 1, status_tahap: "Selesai", kg_selesai: 4.5, tgl_update: "2026-12-10T11:00:00" },
+          { id_status: 12, id_pesanan: 3, id_tahap: 2, id_karyawan: 1, status_tahap: "Selesai", kg_selesai: 4.5, tgl_update: "2026-12-10T13:00:00" },
+          { id_status: 13, id_pesanan: 3, id_tahap: 3, id_karyawan: 1, status_tahap: "Proses", kg_selesai: 0, tgl_update: "2026-12-10T15:00:00" }
+        ],
+        beban_usaha: [
+          { id_beban: 1, id_usaha: 1, tgl_beban: "2026-12-01", jenis_beban: "Listrik", keterangan: "Tagihan listrik Desember 2026", jumlah_beban: 380000 },
+          { id_beban: 2, id_usaha: 1, tgl_beban: "2026-12-03", jenis_beban: "Air", keterangan: "Tagihan PDAM Desember 2026", jumlah_beban: 150000 },
+          { id_beban: 3, id_usaha: 1, tgl_beban: "2026-12-05", jenis_beban: "Deterjen", keterangan: "Nota Toko Sinar no 123", jumlah_beban: 450000 }
+        ],
+        upah: [
+          { id_upah: 1, id_karyawan: 2, periode_upah: "2026-12", total_kg_setrika: 11.0, total_upah: 55000, tanggal_bayar: null, status_bayar: "Belum dibayar" }
+        ]
+      };
+    }
+
+    // ================= PENYIMPANAN TERPUSAT (SUPABASE) =================
+    // Isi dua nilai ini dari Supabase: Project Settings > API
+    const SUPABASE_URL = "https://mhuxxcjxiohvuzjyvniy.supabase.co";   // contoh: "https://abcdefgh.supabase.co"
+    const SUPABASE_KEY = "sb_publishable_XgLnc9hcYPigr50iDsTpvQ_B2r-HMOI";   // anon / publishable key (JANGAN pakai secret / service_role)
+    const CLOUD = Boolean(SUPABASE_URL && SUPABASE_KEY);
+    const SYNC_INTERVAL_MS = 5000;
+
+    let cache = null;          // { db, audit }
+    let version = 0;           // versi data di server
+    let dirty = false, pushing = false, pushTimer = null, formTouched = false;
+
+    // Data kini datang dari pengguna lain: netralkan tag HTML agar tidak bisa menyisipkan skrip
+    function clean(value) {
+      return JSON.parse(JSON.stringify(value), (k, v) =>
+        typeof v === "string" ? v.replace(/</g, "‹").replace(/>/g, "›").replace(/"/g, "”") : v);
+    }
+
+    function seedAudit() {
+      return [
+        { waktu: "2026-12-02T09:32:00", pengguna: "Dewi (Admin/Kasir)", aksi: "Penerimaan & E-Receipt", detail: "Pesanan #1 diterima (5 kg) — E-Receipt RC-0001 terbit" },
+        { waktu: "2026-12-03T16:00:00", pengguna: "Dewi (Admin/Kasir)", aksi: "Pembayaran & Serah", detail: "Pesanan #1 (RC-0001) lunas Rp60.000 (NL-0001) & diserahkan" },
+        { waktu: "2026-12-05T09:47:00", pengguna: "Dewi (Admin/Kasir)", aksi: "Penerimaan & E-Receipt", detail: "Pesanan #2 diterima (6 kg) — E-Receipt RC-0002 terbit" },
+        { waktu: "2026-12-07T14:00:00", pengguna: "Rina (Tukang Gosok)", aksi: "Tahap Packing Selesai", detail: "Pesanan #2 (RC-0002) selesai Packing — Siap diserahkan" },
+        { waktu: "2026-12-10T10:02:00", pengguna: "Dewi (Admin/Kasir)", aksi: "Penerimaan & E-Receipt", detail: "Pesanan #3 diterima (4,5 kg) — E-Receipt RC-0003 terbit" },
+        { waktu: "2026-12-12T08:45:00", pengguna: "Andi Pratama (Pelanggan)", aksi: "Pra-pesanan Baru", detail: "Pesanan #4 dibuat (Layanan Ekspres)" }
+      ];
+    }
+
+    async function api(path, options = {}) {
+      const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=representation" };
+      if (SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+      const res = await fetch(`${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/${path}`, { ...options, headers, cache: "no-store" });
+      if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+      return res.json();
+    }
+
+    async function fetchRemote() {
+      const rows = await api("app_state?id=eq.1&select=version,data");
+      return rows[0] || null;
+    }
+
+    function applyRemote(row) {
+      version = row.version;
+      cache = clean(row.data);
+      // Keluarkan sesi yang tidak lagi cocok dengan data server
+      const sess = getSession();
+      if (sess) {
+        const map = { pemilik: ["pemilik", "id_pemilik", "nama_pemilik"], admin_kasir: ["admin_kasir", "id_admin", "nama_admin"], karyawan: ["karyawan", "id_karyawan", "nama_karyawan"], pelanggan: ["pelanggan", "id_pelanggan", "nama_pelanggan"] };
+        const [tabel, pk, nama] = map[sess.role];
+        const user = cache.db[tabel].find((x) => x[pk] === sess.userId);
+        if (!user || user[nama] !== sess.displayName || user.aktif === false) localStorage.removeItem(SESSION_KEY);
+      }
+    }
+
+    async function initCloud() {
+      if (!CLOUD) return;
+      let row = await fetchRemote();
+      if (!row) {
+        // Pemakaian pertama: isi server dengan data contoh
+        try {
+          await api("app_state", { method: "POST", body: JSON.stringify({ id: 1, version: 1, data: { db: createSeedDatabase(), audit: seedAudit() } }) });
+        } catch (e) { console.warn(e); }
+        row = await fetchRemote();
+      }
+      if (!row) throw new Error("Data tidak ditemukan di server.");
+      applyRemote(row);
+    }
+
+    function schedulePush(delay = 0) {
+      dirty = true;
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(push, delay);
+    }
+
+    // Simpan hanya bila versi di server masih sama, sehingga perubahan user lain tidak tertimpa
+    async function push() {
+      if (pushing || !dirty) return;
+      pushing = true;
+      dirty = false;
+      try {
+        const rows = await api(`app_state?id=eq.1&version=eq.${version}`, { method: "PATCH", body: JSON.stringify({ version: version + 1, data: cache }) });
+        if (rows.length) {
+          version = rows[0].version;
+        } else {
+          const row = await fetchRemote();
+          dirty = false;
+          applyRemote(row);
+          render();
+          showToast("Perubahan terakhir TIDAK tersimpan karena data baru saja diubah user lain. Silakan ulangi.", "error");
+        }
+      } catch (e) {
+        console.error(e);
+        dirty = true;
+        showToast("Gagal menyimpan ke server. Mencoba lagi…", "error");
+      }
+      pushing = false;
+      if (dirty) schedulePush(3000);
+    }
+
+    async function pull() {
+      if (!CLOUD || !cache || dirty || pushing) return;
+      try {
+        const [head] = await api("app_state?id=eq.1&select=version");
+        if (!head || head.version === version) return;
+        const row = await fetchRemote();
+        if (dirty || pushing) return;
+        applyRemote(row);
+        // Jangan menggambar ulang saat user sedang mengisi form
+        if (!formTouched) render();
+      } catch (e) { console.warn("Sinkronisasi gagal:", e); }
+    }
+
+    function getDB() {
+      if (CLOUD) return JSON.parse(JSON.stringify(cache.db));
+      const raw = localStorage.getItem(DB_STORAGE_KEY);
+      if (!raw) {
+        const seed = createSeedDatabase();
+        localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(seed));
+        return seed;
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveDB(db) {
+      if (!CLOUD) { localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db)); return; }
+      const next = clean(db);
+      if (JSON.stringify(next) === JSON.stringify(cache.db)) return;
+      cache.db = next;
+      schedulePush();
+    }
+
+    function getAuditLogs() {
+      if (CLOUD) return cache.audit;
+      const raw = localStorage.getItem(AUDIT_LOG_KEY);
+      if (!raw) {
+        localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(seedAudit()));
+        return seedAudit();
+      }
+      return JSON.parse(raw);
+    }
+
+    function addAuditLog(pengguna, aksi, detail) {
+      const logs = getAuditLogs();
+      logs.unshift(clean({ waktu: localISODateTime(), pengguna, aksi, detail }));
+      if (!CLOUD) { localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(logs)); return; }
+      schedulePush();
+    }
+
+    function resetAllData() {
+      if (CLOUD && !confirm("Reset akan menghapus data SEMUA pengguna dan menggantinya dengan data contoh. Lanjutkan?")) return false;
+      localStorage.removeItem(LOGIN_GUARD_KEY);
+      localStorage.removeItem(SESSION_KEY);
+      if (CLOUD) {
+        cache = { db: createSeedDatabase(), audit: seedAudit() };
+        schedulePush();
+      } else {
+        localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(createSeedDatabase()));
+        localStorage.removeItem(AUDIT_LOG_KEY);
+      }
+      return true;
+    }
+
+    function nextId(arr, pkField) {
+      if (!arr || arr.length === 0) return 1;
+      return Math.max(...arr.map((x) => Number(x[pkField]) || 0)) + 1;
+    }
+
+    function nextSequenceCode(arr, field, prefix) {
+      if (!arr || arr.length === 0) return `${prefix}0001`;
+      let maxNum = 0;
+      arr.forEach((item) => {
+        const val = String(item[field] || "");
+        const m = val.match(/(\d+)$/);
+        if (m) maxNum = Math.max(maxNum, Number(m[1]));
+      });
+      return `${prefix}${String(maxNum + 1).padStart(4, "0")}`;
+    }
+
+    function syncUpahFromStatus(db) {
+      const setrikaDone = db.status_pengerjaan.filter((s) => s.id_tahap === 4 && s.status_tahap === "Selesai");
+      const grouped = {};
+      setrikaDone.forEach((s) => {
+        const ym = String(s.tgl_update || "").slice(0, 7);
+        if (!ym) return;
+        const key = `${s.id_karyawan}__${ym}`;
+        grouped[key] = (grouped[key] || 0) + Number(s.kg_selesai || 0);
+      });
+
+      Object.entries(grouped).forEach(([key, totalKg]) => {
+        const [idKryStr, ym] = key.split("__");
+        const idKry = Number(idKryStr);
+        const kry = db.karyawan.find((k) => k.id_karyawan === idKry);
+        if (!kry) return;
+        const tarif = Number(kry.tarif_upah_per_kg || 0);
+        const existing = db.upah.find((u) => u.id_karyawan === idKry && u.periode_upah === ym);
+        if (existing) {
+          if (existing.status_bayar !== "Dibayar") {
+            existing.total_kg_setrika = Number(totalKg.toFixed(2));
+            existing.total_upah = Math.round(existing.total_kg_setrika * tarif);
+          }
+        } else {
+          db.upah.push({
+            id_upah: nextId(db.upah, "id_upah"),
+            id_karyawan: idKry,
+            periode_upah: ym,
+            total_kg_setrika: Number(totalKg.toFixed(2)),
+            total_upah: Math.round(totalKg * tarif),
+            tanggal_bayar: null,
+            status_bayar: "Belum dibayar"
+          });
+        }
+      });
+    }
+
+    const SESSION_TIMEOUT_MS = 15 * 60 * 1000;
+
+    const state = {
+      currentPage: null,
+      pemilikMasterTab: "layanan",
+      pemilikLaporanTab: "ringkasan",
+      laporanPeriode: "2026-12",
+      upahPeriode: "2026-12",
+      editLayananId: null,
+      editKaryawanId: null,
+      selectedLayananId: null,
+      selectedPesananId: null,
+      adminPickPraId: null,
+      adminSerahId: null,
+      adminSearchQuery: "",
+      lastPaidReceiptId: null,
+      karyawanPickOrderId: null,
+      penerimaanDraft: {
+        berat: "",
+        kemeja: 0,
+        kaos: 0,
+        celana: 0,
+        lainnya: 0,
+        kondisiJenis: "Normal",
+        catatan: ""
+      },
+      serahChecks: { tas: false, potong: false, kondisi: false }
+    };
+
+    function showToast(msg, type = "success") {
+      const wrap = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function getSession() {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const sess = JSON.parse(raw);
+      if (Date.now() - sess.lastActivity > SESSION_TIMEOUT_MS) {
+        localStorage.removeItem(SESSION_KEY);
+        return null;
+      }
+      return sess;
+    }
+
+    function touchSession() {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return;
+      const sess = JSON.parse(raw);
+      sess.lastActivity = Date.now();
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    }
+
+    function setSession(role, userId, displayName, extra = {}) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ role, userId, displayName, extra, lastActivity: Date.now() }));
+    }
+
+    function logout(reasonMsg = "") {
+      localStorage.removeItem(SESSION_KEY);
+      state.currentPage = null;
+      state.selectedPesananId = null;
+      state.adminPickPraId = null;
+      state.adminSerahId = null;
+      state.karyawanPickOrderId = null;
+      render();
+      if (reasonMsg) showToast(reasonMsg, "error");
+    }
+
+    function getLoginGuard() {
+      const raw = localStorage.getItem(LOGIN_GUARD_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }
+
+    function saveLoginGuard(guard) {
+      localStorage.setItem(LOGIN_GUARD_KEY, JSON.stringify(guard));
+    }
+
+    function attemptLogin(identifier, password) {
+      const idLower = identifier.trim().toLowerCase();
+      if (!idLower || !password) return { ok: false, msg: "Email/Username dan kata sandi wajib diisi." };
+
+      const guard = getLoginGuard();
+      const rec = guard[idLower] || { fails: 0, lockedUntil: 0 };
+      if (rec.lockedUntil && Date.now() < rec.lockedUntil) {
+        const sisa = Math.ceil((rec.lockedUntil - Date.now()) / 1000);
+        return { ok: false, msg: `Akun terkunci sementara setelah 5x gagal login. Coba lagi dalam ${sisa} detik.` };
+      }
+
+      const db = getDB();
+      const passHash = hashPassword(password);
+      let matched = null;
+
+      const pmk = db.pemilik.find((x) => x.username.toLowerCase() === idLower && x.kata_sandi === passHash);
+      if (pmk) matched = { role: "pemilik", userId: pmk.id_pemilik, displayName: pmk.nama_pemilik };
+
+      if (!matched) {
+        const adm = db.admin_kasir.find((x) => x.username.toLowerCase() === idLower && x.kata_sandi === passHash);
+        if (adm) {
+          if (adm.aktif === false) return { ok: false, msg: "Akun admin/kasir ini telah dinonaktifkan oleh Pemilik." };
+          matched = { role: "admin_kasir", userId: adm.id_admin, displayName: adm.nama_admin };
+        }
+      }
+
+      if (!matched) {
+        const kry = db.karyawan.find((x) => x.username.toLowerCase() === idLower && x.kata_sandi === passHash);
+        if (kry) {
+          if (kry.aktif === false) return { ok: false, msg: "Akun karyawan ini telah dinonaktifkan oleh Pemilik." };
+          matched = { role: "karyawan", userId: kry.id_karyawan, displayName: kry.nama_karyawan, extra: { posisi: kry.posisi } };
+        }
+      }
+
+      if (!matched) {
+        const plg = db.pelanggan.find((x) => x.email.toLowerCase() === idLower && x.kata_sandi === passHash);
+        if (plg) matched = { role: "pelanggan", userId: plg.id_pelanggan, displayName: plg.nama_pelanggan };
+      }
+
+      if (!matched) {
+        rec.fails = (rec.fails || 0) + 1;
+        if (rec.fails >= 5) {
+          rec.lockedUntil = Date.now() + 60 * 1000;
+          guard[idLower] = rec;
+          saveLoginGuard(guard);
+          addAuditLog(idLower, "Peringatan Keamanan", "Akun terkunci sementara 60 detik akibat 5x salah kata sandi");
+          return { ok: false, msg: "5x gagal login! Akun dikunci sementara selama 60 detik (Pengendalian R12)." };
+        }
+        guard[idLower] = rec;
+        saveLoginGuard(guard);
+        return { ok: false, msg: `Email/Username atau kata sandi salah (Percobaan gagal ${rec.fails}/5).` };
+      }
+
+      delete guard[idLower];
+      saveLoginGuard(guard);
+      setSession(matched.role, matched.userId, matched.displayName, matched.extra || {});
+      state.currentPage = getDefaultPage(matched.role);
+      return { ok: true, matched };
+    }
+
+    function getDefaultPage(role) {
+      if (role === "pelanggan") return "pelanggan_beranda";
+      if (role === "admin_kasir") return "admin_penerimaan";
+      if (role === "karyawan") return "karyawan_tugas";
+      if (role === "pemilik") return "pemilik_master";
+      return "login";
+    }
+
+    function getMenuByRole(role) {
+      if (role === "pelanggan") {
+        return [
+          { id: "pelanggan_beranda", label: "Beranda" },
+          { id: "pelanggan_pra_pesanan", label: "Buat Pra-pesanan" },
+          { id: "pelanggan_pesanan_saya", label: "Pesanan Saya" },
+          { id: "pelanggan_riwayat", label: "Riwayat" }
+        ];
+      }
+      if (role === "admin_kasir") {
+        return [
+          { id: "admin_penerimaan", label: "Penerimaan" },
+          { id: "admin_penyerahan", label: "Penyerahan dan Bayar" }
+        ];
+      }
+      if (role === "karyawan") {
+        return [
+          { id: "karyawan_tugas", label: "Tugas Saya" },
+          { id: "karyawan_riwayat", label: "Riwayat" },
+          { id: "karyawan_upah", label: "Upah" }
+        ];
+      }
+      if (role === "pemilik") {
+        return [
+          { id: "pemilik_master", label: "Data Master" },
+          { id: "pemilik_beban_upah", label: "Beban dan Upah" },
+          { id: "pemilik_laporan", label: "Laporan Keuangan" },
+          { id: "pemilik_log", label: "Log Aktivitas" }
+        ];
+      }
+      return [];
+    }
+
+    function roleLabel(role) {
+      return { pemilik: "Pemilik", admin_kasir: "Admin / Kasir", karyawan: "Karyawan", pelanggan: "Pelanggan" }[role] || role;
+    }
+
+    function getOrderBundle(db, pesanan) {
+      const layanan = db.layanan.find((l) => l.id_layanan === pesanan.id_layanan);
+      const pelanggan = db.pelanggan.find((p) => p.id_pelanggan === pesanan.id_pelanggan);
+      const transaksi = db.transaksi.find((t) => t.id_pesanan === pesanan.id_pesanan) || null;
+      const receipt = transaksi ? db.e_receipt.find((r) => r.id_transaksi === transaksi.id_transaksi) || null : null;
+      const pembayaran = transaksi ? db.pembayaran.find((b) => b.id_transaksi === transaksi.id_transaksi) || null : null;
+      const statuses = db.status_pengerjaan.filter((s) => s.id_pesanan === pesanan.id_pesanan);
+      const tahapSorted = [...db.tahap].sort((a, b) => a.urutan_tahap - b.urutan_tahap);
+
+      let currentStageLabel = pesanan.status_pesanan;
+      if (pesanan.status_pesanan === "Diproses" || pesanan.status_pesanan === "Diterima") {
+        const activeRow = statuses.find((s) => s.status_tahap === "Proses");
+        if (activeRow) {
+          const th = db.tahap.find((t) => t.id_tahap === activeRow.id_tahap);
+          if (th) currentStageLabel = th.nama_tahap;
+        } else {
+          const doneIds = statuses.filter((s) => s.status_tahap === "Selesai").map((s) => s.id_tahap);
+          const nextTh = tahapSorted.find((t) => !doneIds.includes(t.id_tahap));
+          currentStageLabel = nextTh ? `Menunggu ${nextTh.nama_tahap}` : "Siap diserahkan";
+        }
+      }
+
+      return { pesanan, layanan, pelanggan, transaksi, receipt, pembayaran, statuses, tahapSorted, currentStageLabel };
+    }
+
+    function renderQRPattern(seedStr) {
+      let cells = "";
+      for (let i = 0; i < 25; i++) {
+        const code = seedStr.charCodeAt(i % seedStr.length) + i * 7;
+        const dark = i === 0 || i === 4 || i === 20 || i === 24 || code % 2 === 0;
+        cells += `<div class="qr-cell ${dark ? "" : "w"}"></div>`;
+      }
+      return `<div class="qr-sim">${cells}</div>`;
+    }
+
+    function openEReceiptModal(idPesanan) {
+      const db = getDB();
+      const pesanan = db.pesanan.find((p) => p.id_pesanan === idPesanan);
+      if (!pesanan) return;
+      const b = getOrderBundle(db, pesanan);
+      if (!b.receipt || !b.transaksi) {
+        showToast("E-Receipt belum diterbitkan karena cucian belum diterima admin.", "error");
+        return;
+      }
+      const admin = db.admin_kasir.find((a) => a.id_admin === b.transaksi.id_admin);
+      const modalRoot = document.getElementById("modal-root");
+      modalRoot.innerHTML = `
+        <div class="modal-backdrop" id="modal-backdrop">
+          <div class="modal-card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <h3>E-Receipt Digital</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-close-modal">Tutup</button>
+            </div>
+            <div class="receipt-box">
+              <div class="receipt-code">${b.receipt.nomor_receipt}</div>
+              ${renderQRPattern(b.receipt.nomor_receipt)}
+              <div class="summary-row"><span>Pelanggan</span><strong>${b.pelanggan?.nama_pelanggan || "-"}</strong></div>
+              <div class="summary-row"><span>Tanggal Terbit</span><span>${formatWaktuLengkap(b.receipt.tgl_terbit)}</span></div>
+              <div class="summary-row"><span>Layanan</span><span>${b.layanan?.nama_layanan || "-"} (${formatRupiah(b.layanan?.tarif_per_kg)}/kg)</span></div>
+              <div class="summary-row"><span>Berat Cucian</span><strong>${b.transaksi.berat_kg} kg</strong></div>
+              <div class="summary-row"><span>Jumlah Potong</span><span>${b.transaksi.jumlah_potong} potong</span></div>
+              <div class="summary-row"><span>Detail Cucian</span><span style="text-align:right;">${b.transaksi.detail_cucian}</span></div>
+              <div class="summary-row"><span>Estimasi Selesai</span><strong>${formatTanggal(b.transaksi.estimasi_selesai, true)}</strong></div>
+              <div class="summary-row"><span>Total Biaya</span><strong>${formatRupiah(b.transaksi.total_biaya)}</strong></div>
+              <div class="summary-row"><span>Diterima Oleh</span><span>${admin?.nama_admin || "-"}</span></div>
+              <div style="margin-top:10px;padding:10px;background:#fff8e1;border-radius:8px;font-size:0.86rem;">
+                <strong>Catatan Kondisi Pakaian:</strong><br/>${b.receipt.catatan_kondisi}
+              </div>
+              ${
+                b.pembayaran
+                  ? `<div style="margin-top:10px;padding:10px;background:#e8f5e9;border-radius:8px;font-size:0.86rem;">
+                      <strong>Status Pembayaran: LUNAS</strong><br/>
+                      Nota Lunas: <strong>${b.pembayaran.nomor_nota_lunas}</strong> (${b.pembayaran.metode_bayar}) — ${formatRupiah(b.pembayaran.jumlah_bayar)}
+                     </div>`
+                  : `<div style="margin-top:10px;padding:8px;background:#eceff1;border-radius:8px;font-size:0.83rem;text-align:center;">
+                      Pembayaran dilakukan saat penyerahan cucian.
+                     </div>`
+              }
+            </div>
+            <div style="font-size:0.77rem;color:#5d675c;text-align:center;margin-top:8px;">
+              Pengendalian R3: E-Receipt bersifat hanya-baca setelah terbit sebagai bukti sah kondisi pakaian.
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-close-modal").addEventListener("click", () => (modalRoot.innerHTML = ""));
+      document.getElementById("modal-backdrop").addEventListener("click", (e) => {
+        if (e.target.id === "modal-backdrop") modalRoot.innerHTML = "";
+      });
+    }
+
+    function renderAuthPage() {
+      const db = getDB();
+      const usaha = db.usaha[0] || { nama_usaha: "Kalla Laundry" };
+      return `
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <span class="brand-title">${usaha.nama_usaha}</span>
+            <span class="role-badge">LOGIN & REGISTRASI</span>
+          </div>
+          <div class="top-bar-right">
+            <button class="btn-outline-white" id="btn-reset-db">Reset Data Contoh</button>
+          </div>
+        </header>
+
+        <main class="auth-wrapper">
+          <div class="auth-grid">
+            <section class="auth-card">
+              <h2>Masuk</h2>
+              <div class="auth-subtitle">${usaha.nama_usaha}</div>
+              <div id="login-error"></div>
+              <form id="form-login">
+                <div class="form-group">
+                  <label for="login-id">Email / Username</label>
+                  <input id="login-id" class="form-control" type="text" placeholder="Pelanggan: email | Staf/Pemilik: username" required />
+                </div>
+                <div class="form-group">
+                  <label for="login-pass">Kata sandi</label>
+                  <input id="login-pass" class="form-control" type="password" placeholder="Masukkan kata sandi" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+              </form>
+            </section>
+
+            <section class="auth-card">
+              <h2>Daftar Akun Pelanggan</h2>
+              <div id="register-error"></div>
+              <form id="form-register">
+                <div class="form-group">
+                  <label for="reg-nama">Nama Lengkap</label>
+                  <input id="reg-nama" class="form-control" type="text" placeholder="Contoh: Dina Safitri" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-hp">Nomor HP</label>
+                  <input id="reg-hp" class="form-control" type="text" placeholder="081234567890 (10-15 angka)" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-alamat">Alamat</label>
+                  <input id="reg-alamat" class="form-control" type="text" placeholder="Alamat lengkap" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-email">Email</label>
+                  <input id="reg-email" class="form-control" type="email" placeholder="nama@email.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="reg-pass">Kata Sandi</label>
+                  <input id="reg-pass" class="form-control" type="password" placeholder="Minimal 8 karakter (huruf & angka)" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Daftar</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="demo-box">
+            <strong>Akun Demo Cepat (Klik untuk langsung masuk ke masing-masing peran)</strong>
+            <div style="font-size:0.82rem;color:#5d675c;">Mewakili 4 peran + pemisahan tugas Tukang Cuci (Sortir–Kering) & Tukang Gosok (Setrika–Packing).</div>
+            <div class="demo-buttons">
+              <button type="button" class="demo-btn" data-demo-id="pemilik" data-demo-pass="pemilik123">
+                <strong>Pemilik (Ibu Kalla)</strong>
+                <span>Username: pemilik | Pass: pemilik123</span>
+              </button>
+              <button type="button" class="demo-btn" data-demo-id="admin" data-demo-pass="admin123">
+                <strong>Admin / Kasir (Dewi)</strong>
+                <span>Username: admin | Pass: admin123</span>
+              </button>
+              <button type="button" class="demo-btn" data-demo-id="budi" data-demo-pass="karyawan123">
+                <strong>Karyawan — Tukang Cuci (Budi)</strong>
+                <span>Username: budi | Pass: karyawan123</span>
+              </button>
+              <button type="button" class="demo-btn" data-demo-id="rina" data-demo-pass="karyawan123">
+                <strong>Karyawan — Tukang Gosok (Rina)</strong>
+                <span>Username: rina | Pass: karyawan123</span>
+              </button>
+              <button type="button" class="demo-btn" data-demo-id="sari@gmail.com" data-demo-pass="pelanggan123">
+                <strong>Pelanggan (Sari Wulandari)</strong>
+                <span>Email: sari@gmail.com | Pass: pelanggan123</span>
+              </button>
+              <button type="button" class="demo-btn" data-demo-id="andi@gmail.com" data-demo-pass="pelanggan123">
+                <strong>Pelanggan (Andi Pratama)</strong>
+                <span>Email: andi@gmail.com | Pass: pelanggan123</span>
+              </button>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderPelangganBeranda(db, sess) {
+      const myOrders = db.pesanan.filter((p) => p.id_pelanggan === sess.userId);
+      const activeOrders = myOrders.filter((p) => p.status_pesanan !== "Diserahkan");
+      const doneOrders = myOrders.filter((p) => p.status_pesanan === "Diserahkan");
+      const topActive = activeOrders[0] ? getOrderBundle(db, activeOrders[0]) : null;
+      const lastDone = doneOrders[doneOrders.length - 1] ? getOrderBundle(db, doneOrders[doneOrders.length - 1]) : null;
+
+      return `
+        <div class="page-header"><h1>Halo, ${sess.displayName}!</h1></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Pesanan Aktif</div><div class="stat-value">${activeOrders.length}</div></div>
+          <div class="stat-card"><div class="stat-label">Pesanan Selesai</div><div class="stat-value">${doneOrders.length}</div></div>
+          <div class="stat-card">
+            <div class="stat-label">Mau laundry lagi?</div>
+            <button class="btn btn-primary btn-sm" id="btn-goto-prapesanan">Buat Pra-pesanan</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Pesanan Aktif</h3>
+              ${topActive ? `<button class="btn btn-secondary btn-sm" id="btn-goto-pesanan-saya">Detail</button>` : ""}
+            </div>
+            ${
+              topActive
+                ? `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong>${topActive.receipt ? topActive.receipt.nomor_receipt : "Pra-pesanan #" + topActive.pesanan.id_pesanan} — ${topActive.layanan.nama_layanan}${topActive.transaksi ? ` (${topActive.transaksi.berat_kg} kg)` : ""}</strong>
+                <span class="badge ${topActive.pesanan.status_pesanan === "Siap diserahkan" ? "badge-success" : "badge-warn"}">${topActive.currentStageLabel}</span>
+              </div>
+              <div style="margin-top:8px;font-size:0.9rem;color:#5d675c;">
+                Estimasi Selesai: <strong>${topActive.transaksi ? formatTanggal(topActive.transaksi.estimasi_selesai, true) : "Dihitung saat ditimbang di gerai"}</strong>
+              </div>
+              <div class="mini-steps">
+                ${topActive.tahapSorted
+                  .map((t) => {
+                    const row = topActive.statuses.find((s) => s.id_tahap === t.id_tahap);
+                    let cls = "pill-wait";
+                    if (row?.status_tahap === "Selesai") cls = "pill-done";
+                    else if (row?.status_tahap === "Proses") cls = "pill-active";
+                    return `<span class="mini-step-pill ${cls}">${t.nama_tahap}</span>`;
+                  })
+                  .join("")}
+              </div>
+            `
+                : `<span class="badge badge-neutral">Tidak Ditemukan</span>`
+            }
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Riwayat Terakhir</h3>
+              ${lastDone ? `<button class="btn btn-secondary btn-sm" id="btn-goto-riwayat">Lihat Semua</button>` : ""}
+            </div>
+            ${
+              lastDone
+                ? `
+              <div><strong>${lastDone.receipt ? lastDone.receipt.nomor_receipt : "#" + lastDone.pesanan.id_pesanan}</strong> — ${lastDone.layanan.nama_layanan} (${lastDone.transaksi?.berat_kg || "-"} kg)</div>
+              <div style="margin-top:6px;font-size:0.88rem;color:#5d675c;">
+                Diserahkan: <strong>${formatTanggal(lastDone.pesanan.tgl_serah, true)}</strong> • Total: <strong>${formatRupiah(lastDone.transaksi?.total_biaya)}</strong>
+              </div>
+            `
+                : `<span class="badge badge-neutral">Tidak Ditemukan</span>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPelangganBuatPraPesanan(db, sess) {
+      if (!state.selectedLayananId && db.layanan.length > 0) state.selectedLayananId = db.layanan[0].id_layanan;
+      const chosen = db.layanan.find((l) => l.id_layanan === state.selectedLayananId) || db.layanan[0];
+      const plg = db.pelanggan.find((p) => p.id_pelanggan === sess.userId);
+
+      return `
+        <div class="page-header">
+          <h1>Buat Pra-pesanan</h1>
+          <span class="badge badge-neutral">${plg?.nama_pelanggan || sess.displayName}</span>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><h3>Data Pra-pesanan</h3></div>
+            <div class="alert alert-info">
+              <strong>Pengendalian R2:</strong> Layanan dipilih dari master Pemilik (tarif terkunci). Layanan antar jemput (bila ada) bersifat <strong>gratis</strong>, tidak ada biaya tambahan.
+            </div>
+            <form id="form-prapesanan">
+              <div class="form-group">
+                <label>Pilih Layanan</label>
+                <div class="service-options">
+                  ${db.layanan
+                    .map(
+                      (l) => `
+                    <label class="service-card ${chosen && chosen.id_layanan === l.id_layanan ? "selected" : ""}" data-pick-layanan="${l.id_layanan}">
+                      <input type="radio" name="id_layanan" value="${l.id_layanan}" ${chosen && chosen.id_layanan === l.id_layanan ? "checked" : ""} />
+                      <div>
+                        <strong style="display:block;">${l.nama_layanan}</strong>
+                        <div style="font-size:0.84rem;color:#5d675c;">${l.estimasi_hari} hari</div>
+                        <div style="font-size:0.88rem;font-weight:700;color:#256f1c;">${formatRupiah(l.tarif_per_kg)} per kg</div>
+                      </div>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group"><label>Nama Pelanggan</label><input class="form-control" type="text" value="${plg?.nama_pelanggan || ""}" readonly /></div>
+                <div class="form-group"><label>Nomor HP</label><input class="form-control" type="text" value="${plg?.no_hp || ""}" readonly /></div>
+              </div>
+              <div class="form-group"><label>Alamat</label><input class="form-control" type="text" value="${plg?.alamat || ""}" readonly /></div>
+              <button type="submit" class="btn btn-primary btn-full">Kirim Pra-pesanan</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Ringkasan</h3></div>
+            <div class="summary-row"><span>Layanan</span><strong>${chosen ? chosen.nama_layanan : "-"}</strong></div>
+            <div class="summary-row"><span>Tarif per kg</span><strong>${chosen ? formatRupiah(chosen.tarif_per_kg) : "-"}</strong></div>
+            <div class="summary-row"><span>Estimasi selesai</span><strong>${chosen ? `${chosen.estimasi_hari} hari setelah ditimbang` : "-"}</strong></div>
+            <div class="summary-row"><span>Antar Jemput</span><span class="badge badge-success">GRATIS</span></div>
+            <div class="summary-row" style="border-bottom:none;"><span>Total Biaya</span><span style="color:#5d675c;">Dihitung setelah ditimbang</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPelangganPesananSaya(db, sess) {
+      const activeOrders = db.pesanan
+        .filter((p) => p.id_pelanggan === sess.userId && p.status_pesanan !== "Diserahkan")
+        .sort((a, b) => b.id_pesanan - a.id_pesanan);
+
+      if (activeOrders.length === 0) {
+        return `
+          <div class="page-header">
+            <h1>Pesanan Saya</h1>
+            <button class="btn btn-primary btn-sm" id="btn-goto-prapesanan">+ Buat Pra-pesanan</button>
+          </div>
+          <div class="card"><p style="color:#5d675c;">Belum ada pesanan aktif saat ini.</p></div>
+        `;
+      }
+
+      if (!state.selectedPesananId || !activeOrders.some((p) => p.id_pesanan === state.selectedPesananId)) {
+        state.selectedPesananId = activeOrders[0].id_pesanan;
+      }
+      const selected = activeOrders.find((p) => p.id_pesanan === state.selectedPesananId);
+      const b = getOrderBundle(db, selected);
+      const isReceived = Boolean(b.transaksi);
+
+      const stepRows = [];
+      stepRows.push({
+        label: "Diterima",
+        state: isReceived ? "done" : "active",
+        badge: isReceived ? formatTanggal(b.transaksi.tgl_terima) : "Menunggu di gerai"
+      });
+
+      let prevDone = isReceived;
+      b.tahapSorted.forEach((t) => {
+        const st = b.statuses.find((s) => s.id_tahap === t.id_tahap);
+        let rowState = "wait";
+        let badgeText = "Belum";
+        if (st?.status_tahap === "Selesai") {
+          rowState = "done";
+          badgeText = "selesai";
+          prevDone = true;
+        } else if (st?.status_tahap === "Proses" || (prevDone && b.pesanan.status_pesanan !== "Pra-pesanan")) {
+          rowState = "active";
+          badgeText = st?.status_tahap === "Proses" ? "sedang berjalan" : "antrean tahap ini";
+          prevDone = false;
+        } else {
+          prevDone = false;
+        }
+        stepRows.push({ label: t.nama_tahap, state: rowState, badge: badgeText });
+      });
+
+      const readyState = b.pesanan.status_pesanan === "Siap diserahkan" ? "done" : "wait";
+      stepRows.push({ label: "Siap diserahkan", state: readyState, badge: readyState === "done" ? "siap diambil" : "Belum" });
+      stepRows.push({ label: "Diserahkan", state: "wait", badge: "Belum" });
+
+      return `
+        <div class="page-header">
+          <h1>Pesanan Saya</h1>
+          <span class="badge badge-neutral">${sess.displayName}</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>Daftar Pesanan Aktif</h3></div>
+              ${activeOrders
+                .map((p) => {
+                  const ob = getOrderBundle(db, p);
+                  const isAct = p.id_pesanan === selected.id_pesanan;
+                  return `
+                    <div class="order-list-item ${isAct ? "active" : ""}" data-select-order="${p.id_pesanan}">
+                      <div>
+                        <strong>${ob.receipt ? ob.receipt.nomor_receipt : "Pra-pesanan #" + p.id_pesanan}</strong> — ${ob.layanan?.nama_layanan || "-"}
+                        <div style="font-size:0.8rem;color:#5d675c;">Dibuat: ${formatTanggal(p.tgl_pesanan)}</div>
+                      </div>
+                      <span class="badge ${p.status_pesanan === "Siap diserahkan" ? "badge-success" : p.status_pesanan === "Pra-pesanan" ? "badge-neutral" : "badge-warn"}">
+                        ${ob.currentStageLabel}
+                      </span>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Detail Order ${b.receipt ? b.receipt.nomor_receipt : "#" + b.pesanan.id_pesanan}</h3></div>
+              <div class="summary-row"><span>Layanan</span><strong>${b.layanan?.nama_layanan} (${b.layanan?.estimasi_hari} hari)</strong></div>
+              <div class="summary-row"><span>Berat - Potong</span><strong>${b.transaksi ? `${b.transaksi.berat_kg} kg - ${b.transaksi.jumlah_potong} pcs` : "Belum ditimbang"}</strong></div>
+              <div class="summary-row"><span>Detail Cucian</span><span>${b.transaksi ? b.transaksi.detail_cucian : "-"}</span></div>
+              <div class="summary-row"><span>Total Biaya</span><strong>${b.transaksi ? formatRupiah(b.transaksi.total_biaya) : "Dihitung saat ditimbang"}</strong></div>
+              <div class="summary-row" style="border-bottom:none;"><span>Estimasi Selesai</span><strong>${b.transaksi ? formatTanggal(b.transaksi.estimasi_selesai, true) : "-"}</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Status Cucian ${b.receipt ? b.receipt.nomor_receipt : "#" + b.pesanan.id_pesanan}</h3></div>
+            <ul class="v-stepper">
+              ${stepRows
+                .map(
+                  (r) => `
+                <li class="v-step ${r.state}">
+                  <span>${r.label}</span>
+                  <span class="badge ${r.state === "done" ? "badge-success" : r.state === "active" ? "badge-warn" : "badge-neutral"}">${r.badge}</span>
+                </li>`
+                )
+                .join("")}
+            </ul>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;">
+              <div>
+                <div style="font-size:0.82rem;color:#5d675c;">Estimasi selesai</div>
+                <strong style="font-size:1.05rem;">${b.transaksi ? formatTanggal(b.transaksi.estimasi_selesai, true) : "Menunggu penerimaan admin"}</strong>
+              </div>
+              ${
+                b.receipt
+                  ? `<button class="btn btn-primary" data-open-receipt="${b.pesanan.id_pesanan}">Lihat E-Receipt</button>`
+                  : `<span class="badge badge-neutral">E-Receipt terbit setelah ditimbang</span>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPelangganRiwayat(db, sess) {
+      const doneOrders = db.pesanan
+        .filter((p) => p.id_pelanggan === sess.userId && p.status_pesanan === "Diserahkan")
+        .sort((a, b) => b.id_pesanan - a.id_pesanan);
+
+      return `
+        <div class="page-header">
+          <h1>Riwayat Pesanan</h1>
+          <span class="badge badge-neutral">${sess.displayName}</span>
+        </div>
+        <div class="card">
+          ${
+            doneOrders.length === 0
+              ? `<p style="color:#5d675c;">Belum ada pesanan yang selesai dan diserahkan.</p>`
+              : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>No. Receipt</th><th>Layanan</th><th>Tgl Terima</th><th>Tgl Serah</th><th>Berat / Potong</th><th>Total Biaya</th><th>Nota Lunas</th><th>Aksi</th></tr>
+                </thead>
+                <tbody>
+                  ${doneOrders
+                    .map((p) => {
+                      const b = getOrderBundle(db, p);
+                      return `
+                        <tr>
+                          <td><strong>${b.receipt?.nomor_receipt || "#" + p.id_pesanan}</strong></td>
+                          <td>${b.layanan?.nama_layanan || "-"}</td>
+                          <td>${formatTanggal(b.transaksi?.tgl_terima)}</td>
+                          <td>${formatTanggal(p.tgl_serah)}</td>
+                          <td>${b.transaksi ? `${b.transaksi.berat_kg} kg (${b.transaksi.jumlah_potong} pcs)` : "-"}</td>
+                          <td><strong>${formatRupiah(b.transaksi?.total_biaya)}</strong></td>
+                          <td>${b.pembayaran ? `<span class="badge badge-success">${b.pembayaran.nomor_nota_lunas} (${b.pembayaran.metode_bayar})</span>` : "-"}</td>
+                          <td><button class="btn btn-primary btn-sm" data-open-receipt="${p.id_pesanan}">Lihat E-Receipt</button></td>
+                        </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    function renderAdminPenerimaan(db, sess) {
+      const praList = db.pesanan.filter((p) => p.status_pesanan === "Pra-pesanan").sort((a, b) => a.id_pesanan - b.id_pesanan);
+      if (praList.length > 0 && (!state.adminPickPraId || !praList.some((p) => p.id_pesanan === state.adminPickPraId))) {
+        state.adminPickPraId = praList[0].id_pesanan;
+      }
+      if (praList.length === 0) state.adminPickPraId = null;
+
+      const picked = praList.find((p) => p.id_pesanan === state.adminPickPraId) || null;
+      const pickedPelanggan = picked ? db.pelanggan.find((x) => x.id_pelanggan === picked.id_pelanggan) : null;
+      const pickedLayanan = picked ? db.layanan.find((x) => x.id_layanan === picked.id_layanan) : null;
+
+      const d = state.penerimaanDraft;
+      const beratNum = Number(d.berat || 0);
+      const totalPotongCalc = Number(d.kemeja || 0) + Number(d.kaos || 0) + Number(d.celana || 0) + Number(d.lainnya || 0);
+      const estTotal = pickedLayanan && beratNum > 0 ? Math.round(beratNum * pickedLayanan.tarif_per_kg) : 0;
+      const estDate = pickedLayanan ? addDaysLocal(new Date(), pickedLayanan.estimasi_hari) : null;
+      const nextRc = nextSequenceCode(db.e_receipt, "nomor_receipt", "RC-");
+      const recentTx = [...db.transaksi].sort((a, b) => b.id_transaksi - a.id_transaksi).slice(0, 5);
+
+      return `
+        <div class="page-header">
+          <h1>Penerimaan Cucian & E-Receipt</h1>
+          <span class="badge badge-neutral">Admin: ${sess.displayName}</span>
+        </div>
+
+        <div class="three-col">
+          <div class="card">
+            <div class="card-header"><h3>Pra-pesanan Masuk (${praList.length})</h3></div>
+            ${
+              praList.length === 0
+                ? `<p style="color:#5d675c;font-size:0.9rem;">Semua pra-pesanan sudah diproses. Buat pra-pesanan baru lewat akun Pelanggan untuk menguji penerimaan.</p>`
+                : praList
+                    .map((p) => {
+                      const plg = db.pelanggan.find((x) => x.id_pelanggan === p.id_pelanggan);
+                      const lay = db.layanan.find((x) => x.id_layanan === p.id_layanan);
+                      return `
+                        <div class="order-list-item ${p.id_pesanan === state.adminPickPraId ? "active" : ""}" data-admin-pick-pra="${p.id_pesanan}">
+                          <div>
+                            <strong>${plg?.nama_pelanggan || "-"}</strong>
+                            <div style="font-size:0.8rem;color:#5d675c;">#${p.id_pesanan} • ${lay?.nama_layanan || "-"}</div>
+                          </div>
+                          <span class="badge badge-warn">Pilih</span>
+                        </div>
+                      `;
+                    })
+                    .join("")
+            }
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Form Penerimaan</h3></div>
+            ${
+              !picked
+                ? `<p style="color:#5d675c;">Pilih pra-pesanan di kolom kiri untuk menimbang dan menerbitkan E-Receipt.</p>`
+                : `
+              <div class="alert alert-info">
+                <strong>Pengendalian R1, R2, R3:</strong> Tarif, total biaya, estimasi selesai, dan nomor E-Receipt dihitung otomatis serta terkunci. Catatan kondisi wajib diisi.
+              </div>
+              <form id="form-penerimaan">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Berat cucian (kg)</label>
+                    <input id="inp-berat" class="form-control" type="number" step="0.1" min="0.1" max="100" value="${d.berat}" placeholder="Mis. 4.5" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Jumlah potong (otomatis dijumlahkan)</label>
+                    <input id="inp-potong-total" class="form-control" type="number" value="${totalPotongCalc}" readonly />
+                  </div>
+                </div>
+
+                <div style="font-size:0.85rem;font-weight:600;margin-bottom:6px;">Detail cucian (potong per jenis):</div>
+                <div class="form-grid" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;">
+                  <div><label style="font-size:0.78rem;">Kemeja</label><input id="inp-kemeja" class="form-control" type="number" min="0" value="${d.kemeja}" /></div>
+                  <div><label style="font-size:0.78rem;">Kaos</label><input id="inp-kaos" class="form-control" type="number" min="0" value="${d.kaos}" /></div>
+                  <div><label style="font-size:0.78rem;">Celana</label><input id="inp-celana" class="form-control" type="number" min="0" value="${d.celana}" /></div>
+                  <div><label style="font-size:0.78rem;">Lainnya</label><input id="inp-lainnya" class="form-control" type="number" min="0" value="${d.lainnya}" /></div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Kondisi pakaian</label>
+                    <select id="inp-kondisi-jenis" class="form-control">
+                      <option value="Normal" ${d.kondisiJenis === "Normal" ? "selected" : ""}>Normal</option>
+                      <option value="Berisiko luntur" ${d.kondisiJenis === "Berisiko luntur" ? "selected" : ""}>Berisiko luntur</option>
+                      <option value="Ada noda berat" ${d.kondisiJenis === "Ada noda berat" ? "selected" : ""}>Ada noda berat</option>
+                      <option value="Bahan halus" ${d.kondisiJenis === "Bahan halus" ? "selected" : ""}>Bahan halus</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Catatan kondisi (Wajib)</label>
+                    <input id="inp-catatan-kondisi" class="form-control" type="text" value="${d.catatan}" placeholder="Mis. Kaos merah baru berisiko luntur" required />
+                  </div>
+                </div>
+
+                <div class="locked-cards">
+                  <div class="locked-card">🔒 Tarif Layanan<strong id="prev-tarif">${formatRupiah(pickedLayanan.tarif_per_kg)}/kg</strong></div>
+                  <div class="locked-card">🔒 Total Biaya<strong id="prev-total">${formatRupiah(estTotal)}</strong></div>
+                  <div class="locked-card">🔒 Estimasi Selesai<strong id="prev-est">${formatTanggal(estDate, true)}</strong></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Terbitkan E-Receipt (${nextRc})</button>
+              </form>
+            `
+            }
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Pratinjau E-Receipt</h3></div>
+            ${
+              !picked
+                ? `<p style="color:#5d675c;font-size:0.88rem;">Pratinjau nota digital akan muncul saat pra-pesanan dipilih.</p>`
+                : `
+              <div class="receipt-box">
+                <div class="receipt-code">${nextRc}</div>
+                ${renderQRPattern(nextRc)}
+                <div class="summary-row"><span>Pelanggan</span><strong>${pickedPelanggan?.nama_pelanggan}</strong></div>
+                <div class="summary-row"><span>Layanan</span><span>${pickedLayanan?.nama_layanan}</span></div>
+                <div class="summary-row"><span>Berat</span><strong id="rc-prev-berat">${beratNum > 0 ? beratNum + " kg" : "-"}</strong></div>
+                <div class="summary-row"><span>Jumlah potongan</span><strong id="rc-prev-potong">${totalPotongCalc} pcs</strong></div>
+                <div class="summary-row"><span>Total</span><strong id="rc-prev-total">${formatRupiah(estTotal)}</strong></div>
+                <div class="summary-row"><span>Estimasi Selesai</span><span>${formatTanggal(estDate, true)}</span></div>
+                <div style="margin-top:8px;font-size:0.82rem;color:#5d675c;">
+                  <strong>Kondisi:</strong> <span id="rc-prev-kondisi">${d.kondisiJenis}${d.catatan ? " — " + d.catatan : ""}</span>
+                </div>
+              </div>
+            `
+            }
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Riwayat Penerimaan Terbaru</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>No. Receipt</th><th>Pelanggan</th><th>Tgl Terima</th><th>Berat</th><th>Total Biaya</th><th>Kondisi Pakaian</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${recentTx
+                  .map((t) => {
+                    const p = db.pesanan.find((x) => x.id_pesanan === t.id_pesanan);
+                    const b = getOrderBundle(db, p);
+                    return `
+                      <tr>
+                        <td><strong>${b.receipt?.nomor_receipt || "-"}</strong></td>
+                        <td>${b.pelanggan?.nama_pelanggan || "-"}</td>
+                        <td>${formatTanggal(t.tgl_terima)}</td>
+                        <td>${t.berat_kg} kg (${t.jumlah_potong} pcs)</td>
+                        <td><strong>${formatRupiah(t.total_biaya)}</strong></td>
+                        <td>${b.receipt?.catatan_kondisi || "-"}</td>
+                        <td><button class="btn btn-secondary btn-sm" data-open-receipt="${p.id_pesanan}">Lihat E-Receipt</button></td>
+                      </tr>`;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminPenyerahan(db, sess) {
+      const q = state.adminSearchQuery.trim().toLowerCase();
+      const candidates = db.pesanan
+        .filter((p) => p.status_pesanan !== "Pra-pesanan" && p.status_pesanan !== "Diserahkan")
+        .map((p) => getOrderBundle(db, p))
+        .filter((b) => {
+          if (!q) return true;
+          return (
+            (b.receipt?.nomor_receipt || "").toLowerCase().includes(q) ||
+            (b.pelanggan?.nama_pelanggan || "").toLowerCase().includes(q)
+          );
+        });
+
+      const readyList = candidates.filter((b) => b.pesanan.status_pesanan === "Siap diserahkan");
+      if (!state.adminSerahId && readyList.length > 0) state.adminSerahId = readyList[0].pesanan.id_pesanan;
+      else if (!state.adminSerahId && candidates.length > 0) state.adminSerahId = candidates[0].pesanan.id_pesanan;
+
+      const selectedBundle = candidates.find((b) => b.pesanan.id_pesanan === state.adminSerahId) || null;
+      const isReady = selectedBundle?.pesanan.status_pesanan === "Siap diserahkan";
+
+      const todayStr = localISODate();
+      const todayPayments = db.pembayaran.filter((pm) => String(pm.tgl_bayar).slice(0, 10) === todayStr);
+      const tunaiHariIni = todayPayments.filter((pm) => pm.metode_bayar === "Tunai").reduce((s, pm) => s + Number(pm.jumlah_bayar), 0);
+      const nonTunaiHariIni = todayPayments.filter((pm) => pm.metode_bayar !== "Tunai").reduce((s, pm) => s + Number(pm.jumlah_bayar), 0);
+
+      let lastPaidBanner = "";
+      if (state.lastPaidReceiptId) {
+        const paidOrder = db.pesanan.find((p) => p.id_pesanan === state.lastPaidReceiptId);
+        if (paidOrder) {
+          const pb = getOrderBundle(db, paidOrder);
+          if (pb.pembayaran) {
+            lastPaidBanner = `
+              <div class="alert alert-success" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <div><strong>Nota lunas ${pb.pembayaran.nomor_nota_lunas} terbit</strong> &nbsp;|&nbsp; Status: <strong>${pb.pesanan.status_pesanan}</strong> (${pb.receipt?.nomor_receipt} — ${pb.pelanggan?.nama_pelanggan})</div>
+                <button class="btn btn-primary btn-sm" data-open-receipt="${pb.pesanan.id_pesanan}">Lihat Nota Lunas & E-Receipt</button>
+              </div>
+            `;
+          }
+        }
+      }
+
+      return `
+        <div class="page-header">
+          <h1>Penyerahan dan Pembayaran</h1>
+          <span class="badge badge-neutral">Admin: ${sess.displayName}</span>
+        </div>
+
+        ${lastPaidBanner}
+
+        <div class="card">
+          <div class="form-grid" style="align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Cari Nomor Receipt atau Nama Pelanggan</label>
+              <input id="inp-serah-search" class="form-control" type="text" value="${state.adminSearchQuery}" placeholder="Ketik RC-0002 atau Sari..." />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Pilih Cucian (${readyList.length} siap diserahkan, ${candidates.length} belum serah)</label>
+              <select id="sel-serah-order" class="form-control">
+                ${
+                  candidates.length === 0
+                    ? `<option value="">-- Tidak ada pesanan --</option>`
+                    : candidates
+                        .map(
+                          (b) => `
+                      <option value="${b.pesanan.id_pesanan}" ${b.pesanan.id_pesanan === state.adminSerahId ? "selected" : ""}>
+                        ${b.receipt?.nomor_receipt || "#" + b.pesanan.id_pesanan} — ${b.pelanggan?.nama_pelanggan} (${b.pesanan.status_pesanan})
+                      </option>`
+                        )
+                        .join("")
+                }
+              </select>
+            </div>
+          </div>
+        </div>
+
+        ${
+          !selectedBundle
+            ? `<div class="card"><p style="color:#5d675c;">Tidak ada cucian yang menunggu penyerahan/pembayaran saat ini.</p></div>`
+            : `
+          ${
+            !isReady
+              ? `<div class="alert alert-warn">
+                  <strong>Gerbang Serah Terima (Pengendalian R5 & R8):</strong> Cucian <strong>${selectedBundle.receipt?.nomor_receipt}</strong> masih berstatus <strong>${selectedBundle.pesanan.status_pesanan} (${selectedBundle.currentStageLabel})</strong>. Tahap pengerjaan hingga <em>Packing</em> harus selesai terlebih dahulu sebelum dibayar & diserahkan.
+                 </div>`
+              : `<div class="alert alert-info" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                  <span><strong>${selectedBundle.receipt?.nomor_receipt}</strong> — <strong>${selectedBundle.pelanggan?.nama_pelanggan}</strong> siap diserahkan. Lakukan pemeriksaan bersama & catat pembayaran.</span>
+                  <span class="badge badge-success">Siap Diserahkan</span>
+                 </div>`
+          }
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><h3>Pemeriksaan Bersama Pelanggan</h3></div>
+              <label class="check-item">
+                <input type="checkbox" id="chk-tas" ${state.serahChecks.tas ? "checked" : ""} ${!isReady ? "disabled" : ""} />
+                <span>Nama pada tas sesuai (<strong>${selectedBundle.pelanggan?.nama_pelanggan}</strong>)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-potong" ${state.serahChecks.potong ? "checked" : ""} ${!isReady ? "disabled" : ""} />
+                <span>Jumlah potong <strong>${selectedBundle.transaksi?.jumlah_potong} pcs</strong> sesuai e-receipt (${selectedBundle.receipt?.nomor_receipt})</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-kondisi" ${state.serahChecks.kondisi ? "checked" : ""} ${!isReady ? "disabled" : ""} />
+                <span>Kondisi pakaian sesuai catatan (<em>${selectedBundle.receipt?.catatan_kondisi}</em>)</span>
+              </label>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Pembayaran</h3></div>
+              <form id="form-serah-bayar">
+                <div class="form-group">
+                  <label>🔒 Total tagihan (terkunci dari transaksi)</label>
+                  <input class="form-control" type="text" value="${formatRupiah(selectedBundle.transaksi?.total_biaya)}" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Metode bayar</label>
+                  <select id="inp-metode-bayar" class="form-control" ${!isReady ? "disabled" : ""}>
+                    <option value="QRIS">QRIS</option>
+                    <option value="Tunai">Tunai</option>
+                    <option value="Transfer">Transfer</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Jumlah dibayar (Rp) — harus sama dengan tagihan</label>
+                  <input id="inp-jumlah-bayar" class="form-control" type="number" min="0" value="${selectedBundle.transaksi?.total_biaya || 0}" ${!isReady ? "disabled" : ""} required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" ${!isReady ? "disabled" : ""}>
+                  Simpan Pembayaran dan Serahkan
+                </button>
+              </form>
+            </div>
+          </div>
+        `
+        }
+
+        <div class="card">
+          <div class="card-header"><h3>Rekonsiliasi Kas Harian (${formatTanggal(todayStr)}) — SOP Penutupan Kasir</h3></div>
+          <div class="stats-grid" style="margin-bottom:0;">
+            <div class="stat-card"><div class="stat-label">Penerimaan Tunai Hari Ini (Cocokkan Laci)</div><div class="stat-value">${formatRupiah(tunaiHariIni)}</div></div>
+            <div class="stat-card"><div class="stat-label">Penerimaan QRIS / Transfer Hari Ini</div><div class="stat-value teal">${formatRupiah(nonTunaiHariIni)}</div></div>
+            <div class="stat-card"><div class="stat-label">Total Transaksi Lunas Hari Ini</div><div class="stat-value">${todayPayments.length}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function canEmployeeDoStage(posisi, idTahap) {
+      if (posisi === "Tukang Cuci") return [1, 2, 3].includes(idTahap);
+      if (posisi === "Tukang Gosok") return [4, 5].includes(idTahap);
+      return true;
+    }
+
+    function renderKaryawanTugas(db, sess) {
+      const kry = db.karyawan.find((k) => k.id_karyawan === sess.userId);
+      const activeOrders = db.pesanan
+        .filter((p) => p.status_pesanan === "Diterima" || p.status_pesanan === "Diproses")
+        .sort((a, b) => a.id_pesanan - b.id_pesanan);
+
+      if (activeOrders.length > 0 && (!state.karyawanPickOrderId || !activeOrders.some((p) => p.id_pesanan === state.karyawanPickOrderId))) {
+        state.karyawanPickOrderId = activeOrders[0].id_pesanan;
+      }
+      if (activeOrders.length === 0) state.karyawanPickOrderId = null;
+
+      const selected = activeOrders.find((p) => p.id_pesanan === state.karyawanPickOrderId) || null;
+      const b = selected ? getOrderBundle(db, selected) : null;
+
+      let nextTahap = null;
+      if (b) {
+        const doneIds = b.statuses.filter((s) => s.status_tahap === "Selesai").map((s) => s.id_tahap);
+        nextTahap = b.tahapSorted.find((t) => !doneIds.includes(t.id_tahap)) || null;
+      }
+      const allowedStage = nextTahap ? canEmployeeDoStage(kry.posisi, nextTahap.id_tahap) : false;
+      const currentProsesRow = b && nextTahap ? b.statuses.find((s) => s.id_tahap === nextTahap.id_tahap && s.status_tahap === "Proses") : null;
+
+      syncUpahFromStatus(db);
+      saveDB(db);
+      const ymNow = localISODate().slice(0, 7);
+      const myUpahNow = db.upah.find((u) => u.id_karyawan === kry.id_karyawan && u.periode_upah === ymNow);
+
+      return `
+        <div class="page-header">
+          <h1>Tugas Saya</h1>
+          <span class="badge badge-success">Posisi: ${kry.posisi}</span>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Pilih Cucian dalam Antrean (${activeOrders.length})</h3></div>
+          ${
+            activeOrders.length === 0
+              ? `<p style="color:#5d675c;">Tidak ada cucian yang sedang diproses saat ini.</p>`
+              : `
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              ${activeOrders
+                .map((p) => {
+                  const ob = getOrderBundle(db, p);
+                  const doneIds = ob.statuses.filter((s) => s.status_tahap === "Selesai").map((s) => s.id_tahap);
+                  const nxt = ob.tahapSorted.find((t) => !doneIds.includes(t.id_tahap));
+                  const canDo = nxt ? canEmployeeDoStage(kry.posisi, nxt.id_tahap) : false;
+                  return `
+                    <button class="order-list-item ${p.id_pesanan === state.karyawanPickOrderId ? "active" : ""}" style="min-width:230px;text-align:left;" data-kry-pick="${p.id_pesanan}">
+                      <div>
+                        <strong>${ob.receipt?.nomor_receipt || "#" + p.id_pesanan}</strong> — ${ob.pelanggan?.nama_pelanggan}
+                        <div style="font-size:0.78rem;color:#5d675c;">Tahap berikut: <strong>${nxt ? nxt.nama_tahap : "Selesai"}</strong></div>
+                      </div>
+                      <span class="badge ${canDo ? "badge-warn" : "badge-neutral"}">${canDo ? "Tugas Anda" : "Bagian Lain"}</span>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+          `
+          }
+        </div>
+
+        ${
+          b
+            ? `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div>
+                <h2 style="font-size:1.3rem;">${b.receipt?.nomor_receipt || "#" + b.pesanan.id_pesanan} — ${b.pelanggan?.nama_pelanggan}</h2>
+                <div style="font-size:0.9rem;color:#5d675c;margin-top:4px;">
+                  Jumlah: <strong>${b.transaksi?.jumlah_potong} Potong</strong> • Berat Maks: <strong>${b.transaksi?.berat_kg} kg</strong> • Detail: ${b.transaksi?.detail_cucian}
+                </div>
+              </div>
+              <div style="background:#fff3cd;border:1px solid #ffe082;padding:10px 14px;border-radius:10px;font-size:0.86rem;max-width:340px;">
+                <strong>Catatan Kondisi:</strong> ${b.receipt?.catatan_kondisi || "-"}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="h-stepper">
+              ${b.tahapSorted
+                .map((t) => {
+                  const row = b.statuses.find((s) => s.id_tahap === t.id_tahap);
+                  let cls = "";
+                  let sub = "Belum";
+                  if (row?.status_tahap === "Selesai") {
+                    cls = "done";
+                    sub = `Selesai (${row.kg_selesai} kg)`;
+                  } else if (nextTahap && nextTahap.id_tahap === t.id_tahap) {
+                    cls = "active";
+                    sub = row?.status_tahap === "Proses" ? "Sedang Proses" : "Tahap Berikutnya";
+                  }
+                  return `
+                    <div class="h-step ${cls}">
+                      <div class="h-step-circle">${t.urutan_tahap}</div>
+                      <div class="h-step-label">${t.nama_tahap}</div>
+                      <div class="h-step-sub">${sub}</div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Update Tahap ${nextTahap ? nextTahap.nama_tahap : "Selesai"}</h3>
+                <span class="badge ${allowedStage ? "badge-success" : "badge-neutral"}">${kry.posisi}</span>
+              </div>
+              ${
+                !nextTahap
+                  ? `<p style="color:#2e7d32;">Semua 5 tahap pengerjaan selesai.</p>`
+                  : !allowedStage
+                  ? `
+                <div class="alert alert-warn">
+                  <strong>Pemisahan Tugas Posisi:</strong> Tahap berikutnya adalah <strong>${nextTahap.nama_tahap}</strong>, yang dikerjakan oleh <strong>${[1, 2, 3].includes(nextTahap.id_tahap) ? "Tukang Cuci" : "Tukang Gosok"}</strong>. Posisi Anda adalah <strong>${kry.posisi}</strong>.
+                </div>
+              `
+                  : `
+                <div class="alert alert-info">
+                  <strong>Pengendalian R4:</strong> Tahap wajib berurutan (tidak bisa melompati). <code>Kg selesai</code> maksimal <strong>${b.transaksi?.berat_kg} kg</strong> dan tidak boleh ≤ 0.
+                </div>
+                <form id="form-update-tahap" data-pesanan-id="${b.pesanan.id_pesanan}" data-tahap-id="${nextTahap.id_tahap}">
+                  <div class="form-group">
+                    <label>Kg selesai (Maksimal ${b.transaksi?.berat_kg} kg)</label>
+                    <input id="inp-kg-selesai" class="form-control" type="number" step="0.1" min="0.1" max="${b.transaksi?.berat_kg}" value="${b.transaksi?.berat_kg}" required />
+                  </div>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    ${
+                      !currentProsesRow
+                        ? `<button type="button" id="btn-mulai-tahap" class="btn btn-secondary">Tandai Sedang Proses</button>`
+                        : ""
+                    }
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Tandai Selesai (${nextTahap.nama_tahap})</button>
+                  </div>
+                </form>
+              `
+              }
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>${kry.posisi === "Tukang Gosok" ? "Upah Saya" : "Produktivitas Saya"} (${formatPeriodeLabel(ymNow)})</h3></div>
+              ${
+                kry.posisi === "Tukang Gosok"
+                  ? `
+                <div class="summary-row"><span>Total Kg Setrika Selesai</span><strong>${myUpahNow ? myUpahNow.total_kg_setrika : 0} kg</strong></div>
+                <div class="summary-row"><span>Tarif Upah per kg</span><strong>${formatRupiah(kry.tarif_upah_per_kg)}</strong></div>
+                <div class="summary-row"><span>Estimasi / Total Upah</span><strong style="font-size:1.15rem;color:#256f1c;">${formatRupiah(myUpahNow ? myUpahNow.total_upah : 0)}</strong></div>
+                <div class="summary-row" style="border-bottom:none;">
+                  <span>Status Pembayaran</span>
+                  <span class="badge ${myUpahNow?.status_bayar === "Dibayar" ? "badge-success" : "badge-neutral"}">${myUpahNow ? myUpahNow.status_bayar : "Belum ada setrika"}</span>
+                </div>
+              `
+                  : `
+                <div class="summary-row"><span>Posisi Kerja</span><strong>Tukang Cuci (Sortir, Cuci, Kering)</strong></div>
+                <div class="summary-row"><span>Tugas Diselesaikan Bulan Ini</span><strong>${db.status_pengerjaan.filter((s) => s.id_karyawan === kry.id_karyawan && s.status_tahap === "Selesai" && String(s.tgl_update).startsWith(ymNow)).length} tahap</strong></div>
+                <div class="summary-row" style="border-bottom:none;"><span>Tarif Setrika/kg</span><span>${formatRupiah(kry.tarif_upah_per_kg)} (khusus tahap Setrika)</span></div>
+              `
+              }
+            </div>
+          </div>
+        `
+            : ""
+        }
+      `;
+    }
+
+    function renderKaryawanRiwayat(db, sess) {
+      const myRows = db.status_pengerjaan
+        .filter((s) => s.id_karyawan === sess.userId)
+        .sort((a, b) => b.id_status - a.id_status);
+
+      return `
+        <div class="page-header">
+          <h1>Riwayat Pekerjaan Saya</h1>
+          <span class="badge badge-success">${sess.displayName} (${sess.extra?.posisi || "-"})</span>
+        </div>
+        <div class="card">
+          ${
+            myRows.length === 0
+              ? `<p style="color:#5d675c;">Belum ada catatan pengerjaan.</p>`
+              : `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Waktu Update</th><th>No. Receipt</th><th>Pelanggan</th><th>Tahap</th><th>Status</th><th>Kg Selesai</th></tr></thead>
+                <tbody>
+                  ${myRows
+                    .map((s) => {
+                      const p = db.pesanan.find((x) => x.id_pesanan === s.id_pesanan);
+                      const b = p ? getOrderBundle(db, p) : null;
+                      const th = db.tahap.find((t) => t.id_tahap === s.id_tahap);
+                      return `
+                        <tr>
+                          <td>${formatWaktuLengkap(s.tgl_update)}</td>
+                          <td><strong>${b?.receipt?.nomor_receipt || "#" + s.id_pesanan}</strong></td>
+                          <td>${b?.pelanggan?.nama_pelanggan || "-"}</td>
+                          <td>${th?.nama_tahap || "-"}</td>
+                          <td><span class="badge ${s.status_tahap === "Selesai" ? "badge-success" : "badge-warn"}">${s.status_tahap}</span></td>
+                          <td>${s.kg_selesai} kg</td>
+                        </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    function renderKaryawanUpah(db, sess) {
+      syncUpahFromStatus(db);
+      saveDB(db);
+      const kry = db.karyawan.find((k) => k.id_karyawan === sess.userId);
+      const myUpah = db.upah.filter((u) => u.id_karyawan === sess.userId).sort((a, b) => b.periode_upah.localeCompare(a.periode_upah));
+      const setrikaDetails = db.status_pengerjaan
+        .filter((s) => s.id_karyawan === sess.userId && s.id_tahap === 4 && s.status_tahap === "Selesai")
+        .sort((a, b) => b.id_status - a.id_status);
+
+      return `
+        <div class="page-header">
+          <h1>Rincian Upah Saya</h1>
+          <span class="badge badge-neutral">Tarif Setrika: ${formatRupiah(kry?.tarif_upah_per_kg)}/kg</span>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Rekap Upah per Periode (Transparansi R10)</h3></div>
+          ${
+            myUpah.length === 0
+              ? `<p style="color:#5d675c;">Belum ada catatan upah setrika untuk akun ini. (Upah dihitung otomatis dari tahap <em>Setrika</em> yang berstatus <em>Selesai</em>).</p>`
+              : `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Periode</th><th>Total Kg Setrika</th><th>Tarif / kg</th><th>Total Upah</th><th>Status</th><th>Tanggal Dibayar</th></tr></thead>
+                <tbody>
+                  ${myUpah
+                    .map(
+                      (u) => `
+                    <tr>
+                      <td><strong>${formatPeriodeLabel(u.periode_upah)}</strong></td>
+                      <td>${u.total_kg_setrika} kg</td>
+                      <td>${formatRupiah(kry?.tarif_upah_per_kg)}</td>
+                      <td><strong>${formatRupiah(u.total_upah)}</strong></td>
+                      <td><span class="badge ${u.status_bayar === "Dibayar" ? "badge-success" : "badge-warn"}">${u.status_bayar}</span></td>
+                      <td>${u.tanggal_bayar ? formatTanggal(u.tanggal_bayar) : "-"}</td>
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `
+          }
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Rincian Cucian Tahap Setrika (Dasar Perhitungan Upah)</h3></div>
+          ${
+            setrikaDetails.length === 0
+              ? `<p style="color:#5d675c;">Belum ada pengerjaan tahap Setrika yang diselesaikan.</p>`
+              : `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tanggal</th><th>No. Receipt</th><th>Pelanggan</th><th>Kg Setrika</th><th>Nilai Upah</th></tr></thead>
+                <tbody>
+                  ${setrikaDetails
+                    .map((s) => {
+                      const p = db.pesanan.find((x) => x.id_pesanan === s.id_pesanan);
+                      const b = p ? getOrderBundle(db, p) : null;
+                      return `
+                        <tr>
+                          <td>${formatWaktuLengkap(s.tgl_update)}</td>
+                          <td><strong>${b?.receipt?.nomor_receipt || "#" + s.id_pesanan}</strong></td>
+                          <td>${b?.pelanggan?.nama_pelanggan || "-"}</td>
+                          <td>${s.kg_selesai} kg</td>
+                          <td>${formatRupiah(s.kg_selesai * Number(kry?.tarif_upah_per_kg || 0))}</td>
+                        </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    function renderPemilikDataMaster(db) {
+      const tab = state.pemilikMasterTab;
+      const usaha = db.usaha[0];
+      let tabContent = "";
+
+      if (tab === "layanan") {
+        const editObj = state.editLayananId ? db.layanan.find((l) => l.id_layanan === state.editLayananId) : null;
+        tabContent = `
+          <div class="card">
+            <div class="card-header">
+              <h3>Daftar Layanan</h3>
+              <button class="btn btn-primary btn-sm" id="btn-new-layanan">+ Tambah Layanan</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nama Layanan</th><th>Lama Pengerjaan</th><th>Tarif per kg</th><th>Aksi</th></tr></thead>
+                <tbody>
+                  ${db.layanan
+                    .map(
+                      (l) => `
+                    <tr>
+                      <td><strong>${l.nama_layanan}</strong></td>
+                      <td>${l.estimasi_hari} hari</td>
+                      <td>${formatRupiah(l.tarif_per_kg)}</td>
+                      <td><button class="btn btn-primary btn-sm btn-edit-layanan" data-id="${l.id_layanan}">Ubah</button></td>
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>${editObj ? `Ubah Layanan: ${editObj.nama_layanan}` : "Tambah Layanan Baru"}</h3>
+              ${editObj ? `<button class="btn btn-secondary btn-sm" id="btn-cancel-layanan">Batal Ubah</button>` : ""}
+            </div>
+            <div class="alert alert-info">
+              <strong>Pengendalian R2:</strong> Hanya Pemilik yang dapat mengubah layanan & tarif. Transaksi yang sudah terbit tetap memakai nilai <code>total_biaya</code> yang tersimpan.
+            </div>
+            <form id="form-layanan">
+              <div class="form-grid">
+                <div class="form-group"><label>Nama Layanan</label><input id="lay-nama" class="form-control" type="text" value="${editObj ? editObj.nama_layanan : ""}" placeholder="Mis. Reguler / Kilat" required /></div>
+                <div class="form-group"><label>Lama Pengerjaan (hari)</label><input id="lay-hari" class="form-control" type="number" min="1" value="${editObj ? editObj.estimasi_hari : ""}" required /></div>
+                <div class="form-group"><label>Tarif per kg (Rp)</label><input id="lay-tarif" class="form-control" type="number" min="500" step="500" value="${editObj ? editObj.tarif_per_kg : ""}" required /></div>
+              </div>
+              <button type="submit" class="btn btn-primary">${editObj ? "Simpan Perubahan Layanan" : "Simpan Layanan Baru"}</button>
+            </form>
+          </div>
+        `;
+      } else if (tab === "karyawan") {
+        const editKry = state.editKaryawanId ? db.karyawan.find((k) => k.id_karyawan === state.editKaryawanId) : null;
+        tabContent = `
+          <div class="card">
+            <div class="card-header">
+              <h3>Karyawan Operasional</h3>
+              <button class="btn btn-primary btn-sm" id="btn-new-karyawan">+ Tambah Karyawan</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nama</th><th>Posisi</th><th>No HP</th><th>Username</th><th>Tarif Upah / kg Setrika</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody>
+                  ${db.karyawan
+                    .map(
+                      (k) => `
+                    <tr>
+                      <td><strong>${k.nama_karyawan}</strong></td>
+                      <td>${k.posisi}</td>
+                      <td>${k.no_hp}</td>
+                      <td><code>${k.username}</code></td>
+                      <td>${formatRupiah(k.tarif_upah_per_kg)}</td>
+                      <td><span class="badge ${k.aktif !== false ? "badge-success" : "badge-danger"}">${k.aktif !== false ? "Aktif" : "Nonaktif"}</span></td>
+                      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn btn-primary btn-sm btn-edit-karyawan" data-id="${k.id_karyawan}">Ubah</button>
+                        <button class="btn btn-secondary btn-sm btn-toggle-karyawan" data-id="${k.id_karyawan}">${k.aktif !== false ? "Nonaktifkan" : "Aktifkan"}</button>
+                      </td>
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>${editKry ? `Ubah Karyawan: ${editKry.nama_karyawan}` : "Tambah Karyawan Operasional"}</h3>
+              ${editKry ? `<button class="btn btn-secondary btn-sm" id="btn-cancel-karyawan">Batal Ubah</button>` : ""}
+            </div>
+            <form id="form-karyawan">
+              <div class="form-grid">
+                <div class="form-group"><label>Nama Karyawan</label><input id="kry-nama" class="form-control" type="text" value="${editKry ? editKry.nama_karyawan : ""}" required /></div>
+                <div class="form-group">
+                  <label>Posisi (Job Role)</label>
+                  <select id="kry-posisi" class="form-control" required>
+                    <option value="Tukang Cuci" ${editKry && editKry.posisi === "Tukang Cuci" ? "selected" : ""}>Tukang Cuci (Sortir, Cuci, Kering)</option>
+                    <option value="Tukang Gosok" ${editKry && editKry.posisi === "Tukang Gosok" ? "selected" : ""}>Tukang Gosok (Setrika, Packing)</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Nomor HP</label><input id="kry-hp" class="form-control" type="text" value="${editKry ? editKry.no_hp : ""}" required /></div>
+                <div class="form-group"><label>Tarif Upah per kg Setrika (Rp)</label><input id="kry-upah" class="form-control" type="number" min="0" step="500" value="${editKry ? editKry.tarif_upah_per_kg : 0}" required /></div>
+                <div class="form-group"><label>Username Login</label><input id="kry-user" class="form-control" type="text" value="${editKry ? editKry.username : ""}" ${editKry ? "readonly" : ""} required /></div>
+                ${
+                  !editKry
+                    ? `<div class="form-group"><label>Kata Sandi Awal</label><input id="kry-pass" class="form-control" type="password" placeholder="Min 8 karakter huruf & angka" required /></div>`
+                    : ""
+                }
+              </div>
+              <button type="submit" class="btn btn-primary">${editKry ? "Simpan Perubahan Karyawan" : "Simpan Karyawan Baru"}</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Akun Admin / Kasir</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nama</th><th>No HP</th><th>Username</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody>
+                  ${db.admin_kasir
+                    .map(
+                      (a) => `
+                    <tr>
+                      <td><strong>${a.nama_admin}</strong></td>
+                      <td>${a.no_hp}</td>
+                      <td><code>${a.username}</code></td>
+                      <td><span class="badge ${a.aktif !== false ? "badge-success" : "badge-danger"}">${a.aktif !== false ? "Aktif" : "Nonaktif"}</span></td>
+                      <td><button class="btn btn-secondary btn-sm btn-toggle-admin" data-id="${a.id_admin}">${a.aktif !== false ? "Nonaktifkan" : "Aktifkan"}</button></td>
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        tabContent = `
+          <div class="card">
+            <div class="card-header"><h3>Profil Usaha (Tabel USAHA)</h3></div>
+            <form id="form-usaha">
+              <div class="form-grid">
+                <div class="form-group"><label>Nama Usaha</label><input id="ush-nama" class="form-control" type="text" value="${usaha.nama_usaha}" required /></div>
+                <div class="form-group"><label>Nomor Telepon Usaha</label><input id="ush-telp" class="form-control" type="text" value="${usaha.no_telp}" required /></div>
+              </div>
+              <div class="form-group"><label>Alamat Usaha</label><input id="ush-alamat" class="form-control" type="text" value="${usaha.alamat}" required /></div>
+              <button type="submit" class="btn btn-primary">Simpan Profil Usaha</button>
+            </form>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="page-header">
+          <h1>Data Master</h1>
+          <div class="tabs">
+            <button class="tab-btn ${tab === "layanan" ? "active" : ""}" data-master-tab="layanan">Layanan</button>
+            <button class="tab-btn ${tab === "karyawan" ? "active" : ""}" data-master-tab="karyawan">Karyawan</button>
+            <button class="tab-btn ${tab === "usaha" ? "active" : ""}" data-master-tab="usaha">Profil Usaha</button>
+          </div>
+        </div>
+        ${tabContent}
+      `;
+    }
+
+    function renderPemilikBebanUpah(db) {
+      syncUpahFromStatus(db);
+      saveDB(db);
+
+      const periodeList = Array.from(new Set([localISODate().slice(0, 7), ...db.upah.map((u) => u.periode_upah)])).sort().reverse();
+      const upahPeriodeRows = db.upah.filter((u) => u.periode_upah === state.upahPeriode);
+      const bebanSorted = [...db.beban_usaha].sort((a, b) => b.tgl_beban.localeCompare(a.tgl_beban) || b.id_beban - a.id_beban);
+
+      return `
+        <div class="page-header"><h1>Beban Usaha dan Rekap Upah</h1></div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><h3>Catat Beban Baru</h3></div>
+            <div class="alert alert-info">
+              <strong>Pengendalian R9:</strong> Hanya biaya usaha yang dicatat (pilihan jenis terbatas). Pengeluaran rumah tangga ditolak. Keterangan/nomor bukti wajib diisi.
+            </div>
+            <form id="form-beban">
+              <div class="form-group">
+                <label>Tanggal</label>
+                <input id="beb-tgl" class="form-control" type="date" value="${localISODate()}" required />
+              </div>
+              <div class="form-group">
+                <label>Jenis beban</label>
+                <select id="beb-jenis" class="form-control" required>
+                  <option value="Deterjen">Deterjen</option>
+                  <option value="Listrik">Listrik (bagian usaha)</option>
+                  <option value="Air">Air (bagian usaha)</option>
+                  <option value="Lainnya">Lainnya (khusus usaha)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Keterangan dan bukti (nomor nota)</label>
+                <input id="beb-ket" class="form-control" type="text" placeholder="Contoh: Nota Toko Sinar no 124" required />
+              </div>
+              <div class="form-group">
+                <label>Jumlah (Rp)</label>
+                <input id="beb-jumlah" class="form-control" type="number" min="1000" step="500" placeholder="Contoh: 150000" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Simpan Beban Usaha</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Rekap Upah</h3>
+              <select id="sel-upah-periode" class="form-control" style="width:auto;">
+                ${periodeList.map((ym) => `<option value="${ym}" ${ym === state.upahPeriode ? "selected" : ""}>${formatPeriodeLabel(ym)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="alert alert-info">
+              <strong>Pengendalian R10:</strong> Upah dihitung otomatis dari <code>kg_selesai</code> tahap <em>Setrika</em>. Setelah ditandai <strong>Dibayar</strong>, data terkunci agar tidak dibayar ganda.
+            </div>
+            ${
+              upahPeriodeRows.length === 0
+                ? `<p style="color:#5d675c;">Belum ada rekap upah setrika pada periode ini.</p>`
+                : `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Nama</th><th>Setrika (kg)</th><th>Upah</th><th>Status</th><th>Aksi</th></tr></thead>
+                  <tbody>
+                    ${upahPeriodeRows
+                      .map((u) => {
+                        const kry = db.karyawan.find((k) => k.id_karyawan === u.id_karyawan);
+                        const isPaid = u.status_bayar === "Dibayar";
+                        return `
+                          <tr>
+                            <td><strong>${kry?.nama_karyawan || "-"}</strong></td>
+                            <td>${u.total_kg_setrika} kg</td>
+                            <td><strong>${formatRupiah(u.total_upah)}</strong></td>
+                            <td>
+                              <span class="badge ${isPaid ? "badge-success" : "badge-neutral"}">${u.status_bayar}</span>
+                              ${u.tanggal_bayar ? `<div style="font-size:0.74rem;color:#5d675c;">${formatTanggal(u.tanggal_bayar)}</div>` : ""}
+                            </td>
+                            <td>
+                              ${
+                                isPaid
+                                  ? `<span style="font-size:0.8rem;color:#2e7d32;font-weight:600;">🔒 Lunas</span>`
+                                  : `<button class="btn btn-primary btn-sm btn-bayar-upah" data-upah-id="${u.id_upah}">Tandai Dibayar</button>`
+                              }
+                            </td>
+                          </tr>`;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            `
+            }
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>Beban Usaha Terbaru</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Jenis Beban</th><th>Keterangan</th><th>Jumlah</th></tr></thead>
+              <tbody>
+                ${bebanSorted
+                  .map(
+                    (b) => `
+                  <tr>
+                    <td>${formatTanggal(b.tgl_beban)}</td>
+                    <td><strong>${b.jenis_beban}</strong></td>
+                    <td>${b.keterangan}</td>
+                    <td><strong>${formatRupiah(b.jumlah_beban)}</strong></td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPemilikLaporan(db) {
+      syncUpahFromStatus(db);
+      saveDB(db);
+
+      const allMonths = Array.from(
+        new Set([
+          localISODate().slice(0, 7),
+          ...db.transaksi.map((t) => String(t.tgl_terima).slice(0, 7)),
+          ...db.pembayaran.map((p) => String(p.tgl_bayar).slice(0, 7)),
+          ...db.beban_usaha.map((b) => String(b.tgl_beban).slice(0, 7)),
+          ...db.upah.map((u) => u.periode_upah)
+        ])
+      )
+        .filter(Boolean)
+        .sort()
+        .reverse();
+
+      const per = state.laporanPeriode;
+      const matchPeriod = (dateStr) => per === "ALL" || String(dateStr || "").startsWith(per);
+
+      const txList = db.transaksi.filter((t) => matchPeriod(t.tgl_terima));
+      const payList = db.pembayaran.filter((p) => matchPeriod(p.tgl_bayar));
+      const bebanList = db.beban_usaha.filter((b) => matchPeriod(b.tgl_beban));
+      const upahPeriodeList = db.upah.filter((u) => per === "ALL" || u.periode_upah === per);
+      const upahPaidList = db.upah.filter((u) => u.status_bayar === "Dibayar" && matchPeriod(u.tanggal_bayar));
+
+      const totalPendapatanAkrual = txList.reduce((s, t) => s + Number(t.total_biaya), 0);
+      const totalBebanOperasional = bebanList.reduce((s, b) => s + Number(b.jumlah_beban), 0);
+      const totalBebanUpah = upahPeriodeList.reduce((s, u) => s + Number(u.total_upah), 0);
+      const totalBebanDanUpahAkrual = totalBebanOperasional + totalBebanUpah;
+      const labaBersih = totalPendapatanAkrual - totalBebanDanUpahAkrual;
+
+      const kasMasuk = payList.reduce((s, p) => s + Number(p.jumlah_bayar), 0);
+      const kasKeluarUpah = upahPaidList.reduce((s, u) => s + Number(u.total_upah), 0);
+      const kasKeluar = totalBebanOperasional + kasKeluarUpah;
+      const arusKasBersih = kasMasuk - kasKeluar;
+
+      const jenisBebanTypes = ["Deterjen", "Listrik", "Air", "Lainnya"];
+      const bebanByJenis = {};
+      jenisBebanTypes.forEach((j) => {
+        bebanByJenis[j] = bebanList.filter((b) => b.jenis_beban === j).reduce((s, b) => s + Number(b.jumlah_beban), 0);
+      });
+
+      const metodeTypes = ["Tunai", "QRIS", "Transfer"];
+      const payByMetode = {};
+      metodeTypes.forEach((m) => {
+        payByMetode[m] = payList.filter((p) => p.metode_bayar === m).reduce((s, p) => s + Number(p.jumlah_bayar), 0);
+      });
+
+      const layananStats = db.layanan.map((lay) => {
+        const matchedTx = txList.filter((t) => {
+          const ps = db.pesanan.find((p) => p.id_pesanan === t.id_pesanan);
+          return ps && ps.id_layanan === lay.id_layanan;
+        });
+        return {
+          nama: lay.nama_layanan,
+          tarif: lay.tarif_per_kg,
+          orderCount: matchedTx.length,
+          totalKg: matchedTx.reduce((s, t) => s + Number(t.berat_kg), 0),
+          totalBiaya: matchedTx.reduce((s, t) => s + Number(t.total_biaya), 0)
+        };
+      });
+
+      const piutangTx = db.transaksi.filter((t) => !db.pembayaran.some((pm) => pm.id_transaksi === t.id_transaksi));
+      const totalPiutang = piutangTx.reduce((s, t) => s + Number(t.total_biaya), 0);
+      const totalUtangUpah = db.upah.filter((u) => u.status_bayar !== "Dibayar").reduce((s, u) => s + Number(u.total_upah), 0);
+
+      const nowMs = new Date().getTime();
+      const terlambatList = db.transaksi.filter((t) => {
+        const ps = db.pesanan.find((p) => p.id_pesanan === t.id_pesanan);
+        return ps && ps.status_pesanan !== "Diserahkan" && new Date(t.estimasi_selesai).getTime() < nowMs;
+      });
+
+      const allKasMasuk = db.pembayaran.reduce((s, p) => s + Number(p.jumlah_bayar), 0);
+      const allKasKeluarBeban = db.beban_usaha.reduce((s, b) => s + Number(b.jumlah_beban), 0);
+      const allKasKeluarUpah = db.upah.filter((u) => u.status_bayar === "Dibayar").reduce((s, u) => s + Number(u.total_upah), 0);
+      const kasOperasionalSistem = allKasMasuk - (allKasKeluarBeban + allKasKeluarUpah);
+      const totalAsetLancar = kasOperasionalSistem + totalPiutang;
+      const totalKewajiban = totalUtangUpah;
+      const ekuitasOperasionalKumulatif = totalAsetLancar - totalKewajiban;
+
+      const tab = state.pemilikLaporanTab;
+      let tabBody = "";
+
+      if (tab === "ringkasan") {
+        const maxBar = Math.max(totalPendapatanAkrual, totalBebanDanUpahAkrual, 1);
+        const hPendapatan = Math.round((totalPendapatanAkrual / maxBar) * 145);
+        const hBeban = Math.round((totalBebanDanUpahAkrual / maxBar) * 145);
+
+        tabBody = `
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-label">Kas Masuk (Pembayaran Diterima)</div><div class="stat-value teal">${formatRupiah(kasMasuk)}</div></div>
+            <div class="stat-card"><div class="stat-label">Total Beban dan Upah</div><div class="stat-value orange">${formatRupiah(totalBebanDanUpahAkrual)}</div></div>
+            <div class="stat-card"><div class="stat-label">Laba Bersih (Akrual Transaksi)</div><div class="stat-value" style="color:${labaBersih >= 0 ? "#256f1c" : "#c62828"};">${formatRupiah(labaBersih)}</div></div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><h3>Rincian Arus Kas & Beban (${formatPeriodeLabel(per)})</h3></div>
+              <div class="summary-row"><span>Kas Masuk (Pembayaran Lunas)</span><strong style="color:#0b6b63;">${formatRupiah(kasMasuk)}</strong></div>
+              <div class="summary-row"><span>Beban Deterjen</span><span>${formatRupiah(bebanByJenis.Deterjen)}</span></div>
+              <div class="summary-row"><span>Beban Listrik</span><span>${formatRupiah(bebanByJenis.Listrik)}</span></div>
+              <div class="summary-row"><span>Beban Air</span><span>${formatRupiah(bebanByJenis.Air)}</span></div>
+              <div class="summary-row"><span>Beban Lainnya</span><span>${formatRupiah(bebanByJenis.Lainnya)}</span></div>
+              <div class="summary-row"><span>Upah Karyawan (Periode)</span><span>${formatRupiah(totalBebanUpah)}</span></div>
+              <div class="summary-row" style="border-bottom:none;"><span>Kas Keluar Upah Dibayar</span><strong>${formatRupiah(kasKeluarUpah)}</strong></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Pendapatan dibanding Beban</h3></div>
+              <div class="bar-chart">
+                <div class="bar-col">
+                  <div class="bar-val">${formatRupiah(totalPendapatanAkrual)}</div>
+                  <div class="bar-rect" style="height:${hPendapatan}px;background:#0b6b63;"></div>
+                  <div class="bar-label">Pendapatan</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-val">${formatRupiah(totalBebanDanUpahAkrual)}</div>
+                  <div class="bar-rect" style="height:${hBeban}px;background:#ffa000;"></div>
+                  <div class="bar-label">Total Beban & Upah</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Perlu Perhatian (Laporan Pengecualian COSO 6.1)</h3></div>
+            <div class="stats-grid" style="margin-bottom:12px;">
+              <div class="stat-card" style="background:#fff8e1;"><div class="stat-label">Transaksi Belum Lunas (Piutang)</div><div class="stat-value orange">${piutangTx.length} (${formatRupiah(totalPiutang)})</div></div>
+              <div class="stat-card" style="background:#ffebee;"><div class="stat-label">Pesanan Melewati Estimasi</div><div class="stat-value" style="color:#c62828;">${terlambatList.length} pesanan</div></div>
+              <div class="stat-card" style="background:#eef6de;"><div class="stat-label">Upah Belum Dibayar</div><div class="stat-value">${formatRupiah(totalUtangUpah)}</div></div>
+            </div>
+            ${
+              piutangTx.length > 0
+                ? `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>No. Receipt</th><th>Pelanggan</th><th>Status Cucian</th><th>Tgl Terima</th><th>Estimasi Selesai</th><th>Tagihan Belum Lunas</th></tr></thead>
+                  <tbody>
+                    ${piutangTx
+                      .map((t) => {
+                        const p = db.pesanan.find((x) => x.id_pesanan === t.id_pesanan);
+                        const b = getOrderBundle(db, p);
+                        const late = new Date(t.estimasi_selesai).getTime() < nowMs;
+                        return `
+                          <tr>
+                            <td><strong>${b.receipt?.nomor_receipt || "-"}</strong></td>
+                            <td>${b.pelanggan?.nama_pelanggan || "-"} (${b.pelanggan?.no_hp || "-"})</td>
+                            <td><span class="badge ${p.status_pesanan === "Siap diserahkan" ? "badge-success" : "badge-warn"}">${p.status_pesanan}</span></td>
+                            <td>${formatTanggal(t.tgl_terima)}</td>
+                            <td>${formatTanggal(t.estimasi_selesai)} ${late ? `<span class="badge badge-danger">Lewat Estimasi</span>` : ""}</td>
+                            <td><strong>${formatRupiah(t.total_biaya)}</strong></td>
+                          </tr>`;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            `
+                : `<p style="color:#2e7d32;">Semua transaksi saat ini sudah lunas.</p>`
+            }
+          </div>
+        `;
+      } else if (tab === "laba_rugi") {
+        tabBody = `
+          <div class="card">
+            <div class="card-header">
+              <h3>Laporan Laba Rugi — ${formatPeriodeLabel(per)}</h3>
+              <span class="badge badge-neutral">Basis: Transaksi, Beban Usaha & Rekap Upah</span>
+            </div>
+            <table>
+              <tbody>
+                <tr><th colspan="2">PENDAPATAN USAHA (Tabel TRANSAKSI)</th></tr>
+                ${layananStats
+                  .map(
+                    (ls) => `
+                  <tr>
+                    <td style="padding-left:24px;">Pendapatan Layanan ${ls.nama} (${ls.orderCount} order, ${ls.totalKg} kg)</td>
+                    <td style="text-align:right;">${formatRupiah(ls.totalBiaya)}</td>
+                  </tr>`
+                  )
+                  .join("")}
+                <tr><td><strong>Total Pendapatan Usaha</strong></td><td style="text-align:right;"><strong>${formatRupiah(totalPendapatanAkrual)}</strong></td></tr>
+
+                <tr><th colspan="2">BEBAN OPERASIONAL & UPAH (Tabel BEBAN_USAHA & UPAH)</th></tr>
+                <tr><td style="padding-left:24px;">Beban Deterjen</td><td style="text-align:right;">(${formatRupiah(bebanByJenis.Deterjen)})</td></tr>
+                <tr><td style="padding-left:24px;">Beban Listrik</td><td style="text-align:right;">(${formatRupiah(bebanByJenis.Listrik)})</td></tr>
+                <tr><td style="padding-left:24px;">Beban Air</td><td style="text-align:right;">(${formatRupiah(bebanByJenis.Air)})</td></tr>
+                <tr><td style="padding-left:24px;">Beban Lainnya</td><td style="text-align:right;">(${formatRupiah(bebanByJenis.Lainnya)})</td></tr>
+                <tr><td style="padding-left:24px;">Beban Upah Setrika Karyawan</td><td style="text-align:right;">(${formatRupiah(totalBebanUpah)})</td></tr>
+                <tr><td><strong>Total Beban Usaha & Upah</strong></td><td style="text-align:right;"><strong>(${formatRupiah(totalBebanDanUpahAkrual)})</strong></td></tr>
+
+                <tr style="background:${labaBersih >= 0 ? "#e8f5e9" : "#ffebee"};">
+                  <td><strong>LABA / (RUGI) BERSIH USAHA</strong></td>
+                  <td style="text-align:right;font-size:1.1rem;"><strong>${formatRupiah(labaBersih)}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "arus_kas") {
+        tabBody = `
+          <div class="card">
+            <div class="card-header">
+              <h3>Laporan Arus Kas — ${formatPeriodeLabel(per)}</h3>
+              <span class="badge badge-neutral">Basis: Pembayaran Lunas, Beban Usaha & Upah Dibayar</span>
+            </div>
+            <table>
+              <tbody>
+                <tr><th colspan="2">ARUS KAS MASUK (Tabel PEMBAYARAN)</th></tr>
+                <tr><td style="padding-left:24px;">Penerimaan Pembayaran Tunai</td><td style="text-align:right;">${formatRupiah(payByMetode.Tunai)}</td></tr>
+                <tr><td style="padding-left:24px;">Penerimaan Pembayaran QRIS</td><td style="text-align:right;">${formatRupiah(payByMetode.QRIS)}</td></tr>
+                <tr><td style="padding-left:24px;">Penerimaan Pembayaran Transfer</td><td style="text-align:right;">${formatRupiah(payByMetode.Transfer)}</td></tr>
+                <tr><td><strong>Total Kas Masuk</strong></td><td style="text-align:right;"><strong>${formatRupiah(kasMasuk)}</strong></td></tr>
+
+                <tr><th colspan="2">ARUS KAS KELUAR (BEBAN_USAHA & UPAH Berstatus Dibayar)</th></tr>
+                <tr><td style="padding-left:24px;">Pembayaran Beban Operasional (Deterjen, Listrik, Air, Lainnya)</td><td style="text-align:right;">(${formatRupiah(totalBebanOperasional)})</td></tr>
+                <tr><td style="padding-left:24px;">Pembayaran Upah Karyawan (Status: Dibayar)</td><td style="text-align:right;">(${formatRupiah(kasKeluarUpah)})</td></tr>
+                <tr><td><strong>Total Kas Keluar</strong></td><td style="text-align:right;"><strong>(${formatRupiah(kasKeluar)})</strong></td></tr>
+
+                <tr style="background:${arusKasBersih >= 0 ? "#e8f5e9" : "#ffebee"};">
+                  <td><strong>ARUS KAS BERSIH PERIODE INI</strong></td>
+                  <td style="text-align:right;font-size:1.1rem;"><strong>${formatRupiah(arusKasBersih)}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        tabBody = `
+          <div class="card">
+            <div class="card-header">
+              <h3>Neraca Posisi Keuangan Operasional (Kumulatif dari Data Sistem)</h3>
+              <span class="badge badge-neutral">Posisi s.d. ${formatTanggal(localISODate())}</span>
+            </div>
+            <div class="alert alert-info">
+              <strong>Catatan Akuntansi & ERD:</strong> Neraca ini disusun dari saldo operasional yang tersedia pada 14 entitas ERD (Kas dari arus pembayaran sistem, Piutang Usaha dari transaksi belum lunas, dan Utang Upah dari rekap upah belum dibayar). Akun modal awal pribadi dan aset tetap (mesin cuci/setrika) tidak memiliki tabel terpisah di ERD sehingga tidak dimasukkan.
+            </div>
+            <div class="two-col">
+              <table>
+                <tbody>
+                  <tr><th colspan="2">ASET (AKTIVA LANCAR OPERASIONAL)</th></tr>
+                  <tr><td style="padding-left:20px;">Kas Bersih dari Aktivitas Sistem</td><td style="text-align:right;">${formatRupiah(kasOperasionalSistem)}</td></tr>
+                  <tr><td style="padding-left:20px;">Piutang Usaha (Transaksi Belum Lunas)</td><td style="text-align:right;">${formatRupiah(totalPiutang)}</td></tr>
+                  <tr style="background:#eef6de;"><td><strong>Total Aset Operasional</strong></td><td style="text-align:right;"><strong>${formatRupiah(totalAsetLancar)}</strong></td></tr>
+                </tbody>
+              </table>
+              <table>
+                <tbody>
+                  <tr><th colspan="2">KEWAJIBAN & EKUITAS OPERASIONAL</th></tr>
+                  <tr><td style="padding-left:20px;">Utang Upah Karyawan (Belum Dibayar)</td><td style="text-align:right;">${formatRupiah(totalKewajiban)}</td></tr>
+                  <tr><td style="padding-left:20px;">Saldo Laba / Ekuitas Operasional Kumulatif</td><td style="text-align:right;">${formatRupiah(ekuitasOperasionalKumulatif)}</td></tr>
+                  <tr style="background:#eef6de;"><td><strong>Total Kewajiban & Ekuitas</strong></td><td style="text-align:right;"><strong>${formatRupiah(totalKewajiban + ekuitasOperasionalKumulatif)}</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="page-header">
+          <h1>Laporan Keuangan</h1>
+          <div class="no-print" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <select id="sel-laporan-periode" class="form-control" style="width:auto;">
+              ${allMonths.map((ym) => `<option value="${ym}" ${ym === per ? "selected" : ""}>${formatPeriodeLabel(ym)}</option>`).join("")}
+              <option value="ALL" ${per === "ALL" ? "selected" : ""}>Semua Periode</option>
+            </select>
+            <button class="btn btn-primary" id="btn-print-laporan">Unduh / Cetak Laporan</button>
+          </div>
+        </div>
+
+        <div class="tabs no-print" style="margin-bottom:18px;">
+          <button class="tab-btn ${tab === "ringkasan" ? "active" : ""}" data-lap-tab="ringkasan">Ringkasan & Pengecualian</button>
+          <button class="tab-btn ${tab === "laba_rugi" ? "active" : ""}" data-lap-tab="laba_rugi">Laba Rugi</button>
+          <button class="tab-btn ${tab === "arus_kas" ? "active" : ""}" data-lap-tab="arus_kas">Arus Kas</button>
+          <button class="tab-btn ${tab === "neraca" ? "active" : ""}" data-lap-tab="neraca">Neraca</button>
+        </div>
+
+        <div class="alert alert-info no-print">
+          <strong>Pengendalian R11:</strong> Angka laporan dihitung otomatis langsung dari data sumber <code>D3 (TRANSAKSI, PEMBAYARAN)</code> dan <code>D4 (BEBAN_USAHA, UPAH)</code>. Tidak ada input manual agar angka tidak dapat dimanipulasi.
+        </div>
+
+        ${tabBody}
+      `;
+    }
+
+    function renderPemilikLog() {
+      const logs = getAuditLogs();
+      return `
+        <div class="page-header">
+          <h1>Log Aktivitas (Riwayat Pesanan & Audit)</h1>
+          <span class="badge badge-neutral">${logs.length} catatan tercatat</span>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th><th>Rincian</th></tr></thead>
+              <tbody>
+                ${logs
+                  .map(
+                    (l) => `
+                  <tr>
+                    <td>${formatWaktuLengkap(l.waktu)}</td>
+                    <td><strong>${l.pengguna}</strong></td>
+                    <td><span class="badge badge-neutral">${l.aksi}</span></td>
+                    <td>${l.detail}</td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRolePageContent(sess) {
+      const db = getDB();
+      const page = state.currentPage;
+
+      if (sess.role === "pelanggan") {
+        if (page === "pelanggan_beranda") return renderPelangganBeranda(db, sess);
+        if (page === "pelanggan_pra_pesanan") return renderPelangganBuatPraPesanan(db, sess);
+        if (page === "pelanggan_pesanan_saya") return renderPelangganPesananSaya(db, sess);
+        if (page === "pelanggan_riwayat") return renderPelangganRiwayat(db, sess);
+      }
+      if (sess.role === "admin_kasir") {
+        if (page === "admin_penerimaan") return renderAdminPenerimaan(db, sess);
+        if (page === "admin_penyerahan") return renderAdminPenyerahan(db, sess);
+      }
+      if (sess.role === "karyawan") {
+        if (page === "karyawan_tugas") return renderKaryawanTugas(db, sess);
+        if (page === "karyawan_riwayat") return renderKaryawanRiwayat(db, sess);
+        if (page === "karyawan_upah") return renderKaryawanUpah(db, sess);
+      }
+      if (sess.role === "pemilik") {
+        if (page === "pemilik_master") return renderPemilikDataMaster(db);
+        if (page === "pemilik_beban_upah") return renderPemilikBebanUpah(db);
+        if (page === "pemilik_laporan") return renderPemilikLaporan(db);
+        if (page === "pemilik_log") return renderPemilikLog();
+      }
+      return `<div class="card">Halaman tidak tersedia untuk peran Anda.</div>`;
+    }
+
+    function renderAppShell(sess) {
+      const db = getDB();
+      const usaha = db.usaha[0] || { nama_usaha: "Kalla Laundry" };
+      const menus = getMenuByRole(sess.role);
+      if (!state.currentPage || !menus.some((m) => m.id === state.currentPage)) {
+        state.currentPage = getDefaultPage(sess.role);
+      }
+
+      return `
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <span class="brand-title">${usaha.nama_usaha}</span>
+            <span class="role-badge">${roleLabel(sess.role)}${sess.extra?.posisi ? " — " + sess.extra.posisi : ""}</span>
+          </div>
+          <div class="top-bar-right">
+            <span class="session-info">Halo, <strong>${sess.displayName}</strong></span>
+            <button class="btn-outline-white" id="btn-sim-timeout" title="Uji auto-logout idle 15 menit">Uji Timeout 15m</button>
+            <button class="btn-outline-white" id="btn-logout">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-shell">
+          <aside class="sidebar">
+            <div class="sidebar-brand">${usaha.nama_usaha}</div>
+            ${menus.map((m) => `<button class="nav-item ${state.currentPage === m.id ? "active" : ""}" data-nav="${m.id}">${m.label}</button>`).join("")}
+            <div class="sidebar-footer">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-db">Reset Data Contoh</button>
+            </div>
+          </aside>
+          <main class="main-content">${renderRolePageContent(sess)}</main>
+        </div>
+      `;
+    }
+
+    function render() {
+      formTouched = false;
+      const app = document.getElementById("app");
+      const sess = getSession();
+      if (!sess) {
+        app.innerHTML = renderAuthPage();
+        bindAuthEvents();
+      } else {
+        app.innerHTML = renderAppShell(sess);
+        bindShellEvents(sess);
+      }
+    }
+
+    function bindAuthEvents() {
+      document.getElementById("btn-reset-db")?.addEventListener("click", () => {
+        if (!resetAllData()) return;
+        showToast("Data contoh 14 tabel berhasil direset.");
+        render();
+      });
+
+      document.getElementById("form-login")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const res = attemptLogin(document.getElementById("login-id").value, document.getElementById("login-pass").value);
+        if (!res.ok) {
+          document.getElementById("login-error").innerHTML = `<div class="alert alert-danger">${res.msg}</div>`;
+          return;
+        }
+        showToast(`Selamat datang, ${res.matched.displayName}!`);
+        render();
+      });
+
+      document.querySelectorAll(".demo-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const res = attemptLogin(btn.dataset.demoId, btn.dataset.demoPass);
+          if (res.ok) {
+            showToast(`Masuk sebagai ${roleLabel(res.matched.role)}: ${res.matched.displayName}`);
+            render();
+          } else {
+            showToast(res.msg, "error");
+          }
+        });
+      });
+
+      document.getElementById("form-register")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nama = document.getElementById("reg-nama").value.trim();
+        const hp = document.getElementById("reg-hp").value.trim();
+        const alamat = document.getElementById("reg-alamat").value.trim();
+        const email = document.getElementById("reg-email").value.trim().toLowerCase();
+        const pass = document.getElementById("reg-pass").value;
+        const errBox = document.getElementById("register-error");
+
+        if (!/^[0-9]{10,15}$/.test(hp)) { errBox.innerHTML = `<div class="alert alert-danger">Nomor HP harus 10–15 digit angka.</div>`; return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errBox.innerHTML = `<div class="alert alert-danger">Format email tidak valid.</div>`; return; }
+        if (pass.length < 8 || !/[a-zA-Z]/.test(pass) || !/[0-9]/.test(pass)) {
+          errBox.innerHTML = `<div class="alert alert-danger">Kata sandi minimal 8 karakter kombinasi huruf dan angka.</div>`;
+          return;
+        }
+
+        const db = getDB();
+        if (db.pelanggan.some((p) => p.no_hp === hp)) { errBox.innerHTML = `<div class="alert alert-danger">Nomor HP sudah terdaftar.</div>`; return; }
+        if (db.pelanggan.some((p) => p.email.toLowerCase() === email)) { errBox.innerHTML = `<div class="alert alert-danger">Email sudah terdaftar. Silakan masuk.</div>`; return; }
+
+        const newPelanggan = {
+          id_pelanggan: nextId(db.pelanggan, "id_pelanggan"),
+          id_usaha: db.usaha[0].id_usaha,
+          nama_pelanggan: nama,
+          no_hp: hp,
+          alamat,
+          email,
+          kata_sandi: hashPassword(pass)
+        };
+        db.pelanggan.push(newPelanggan);
+        saveDB(db);
+        setSession("pelanggan", newPelanggan.id_pelanggan, newPelanggan.nama_pelanggan);
+        state.currentPage = "pelanggan_beranda";
+        showToast("Registrasi berhasil! Anda otomatis masuk sebagai Pelanggan.");
+        render();
+      });
+    }
+
+    function bindShellEvents(sess) {
+      touchSession();
+
+      document.getElementById("btn-logout")?.addEventListener("click", () => logout("Anda telah keluar dari sistem."));
+      document.getElementById("btn-sim-timeout")?.addEventListener("click", () => {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (raw) {
+          const s = JSON.parse(raw);
+          s.lastActivity = Date.now() - SESSION_TIMEOUT_MS - 1000;
+          localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+        }
+        logout("Sesi berakhir otomatis karena tidak aktif 15 menit (Pengendalian R12).");
+      });
+
+      document.getElementById("btn-reset-db")?.addEventListener("click", () => {
+        if (!resetAllData()) return;
+        showToast("Data contoh berhasil direset. Silakan masuk kembali.");
+        render();
+      });
+
+      document.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currentPage = btn.dataset.nav;
+          state.lastPaidReceiptId = null;
+          render();
+        });
+      });
+
+      document.getElementById("btn-goto-prapesanan")?.addEventListener("click", () => { state.currentPage = "pelanggan_pra_pesanan"; render(); });
+      document.getElementById("btn-goto-pesanan-saya")?.addEventListener("click", () => { state.currentPage = "pelanggan_pesanan_saya"; render(); });
+      document.getElementById("btn-goto-riwayat")?.addEventListener("click", () => { state.currentPage = "pelanggan_riwayat"; render(); });
+      document.querySelectorAll("[data-open-receipt]").forEach((b) => {
+        b.addEventListener("click", () => openEReceiptModal(Number(b.dataset.openReceipt)));
+      });
+
+      if (sess.role === "pelanggan" && state.currentPage === "pelanggan_pra_pesanan") {
+        document.querySelectorAll("[data-pick-layanan]").forEach((card) => {
+          card.addEventListener("click", () => {
+            state.selectedLayananId = Number(card.dataset.pickLayanan);
+            render();
+          });
+        });
+
+        document.getElementById("form-prapesanan")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const db = getDB();
+          const newId = nextId(db.pesanan, "id_pesanan");
+          const layanan = db.layanan.find((l) => l.id_layanan === state.selectedLayananId);
+          db.pesanan.push({
+            id_pesanan: newId,
+            id_pelanggan: sess.userId,
+            id_layanan: state.selectedLayananId,
+            tgl_pesanan: localISODateTime(),
+            status_pesanan: "Pra-pesanan",
+            tgl_serah: null
+          });
+          saveDB(db);
+          addAuditLog(`${sess.displayName} (Pelanggan)`, "Pra-pesanan Baru", `Pesanan #${newId} dibuat (${layanan?.nama_layanan || "-"})`);
+          state.selectedPesananId = newId;
+          state.currentPage = "pelanggan_pesanan_saya";
+          showToast(`Pra-pesanan #${newId} berhasil dikirim!`);
+          render();
+        });
+      }
+
+      if (sess.role === "pelanggan" && state.currentPage === "pelanggan_pesanan_saya") {
+        document.querySelectorAll("[data-select-order]").forEach((item) => {
+          item.addEventListener("click", () => {
+            state.selectedPesananId = Number(item.dataset.selectOrder);
+            render();
+          });
+        });
+      }
+
+      if (sess.role === "admin_kasir" && state.currentPage === "admin_penerimaan") {
+        document.querySelectorAll("[data-admin-pick-pra]").forEach((el) => {
+          el.addEventListener("click", () => {
+            state.adminPickPraId = Number(el.dataset.adminPickPra);
+            render();
+          });
+        });
+
+        const updateLivePreview = () => {
+          const db = getDB();
+          const picked = db.pesanan.find((p) => p.id_pesanan === state.adminPickPraId);
+          const lay = picked ? db.layanan.find((l) => l.id_layanan === picked.id_layanan) : null;
+          const d = state.penerimaanDraft;
+          d.berat = document.getElementById("inp-berat")?.value || "";
+          d.kemeja = Number(document.getElementById("inp-kemeja")?.value || 0);
+          d.kaos = Number(document.getElementById("inp-kaos")?.value || 0);
+          d.celana = Number(document.getElementById("inp-celana")?.value || 0);
+          d.lainnya = Number(document.getElementById("inp-lainnya")?.value || 0);
+          d.kondisiJenis = document.getElementById("inp-kondisi-jenis")?.value || "Normal";
+          d.catatan = document.getElementById("inp-catatan-kondisi")?.value || "";
+
+          const potongTot = d.kemeja + d.kaos + d.celana + d.lainnya;
+          const beratNum = Number(d.berat || 0);
+          const total = lay && beratNum > 0 ? Math.round(beratNum * lay.tarif_per_kg) : 0;
+
+          if (document.getElementById("inp-potong-total")) document.getElementById("inp-potong-total").value = potongTot;
+          if (document.getElementById("prev-total")) document.getElementById("prev-total").textContent = formatRupiah(total);
+          if (document.getElementById("rc-prev-berat")) document.getElementById("rc-prev-berat").textContent = beratNum > 0 ? beratNum + " kg" : "-";
+          if (document.getElementById("rc-prev-potong")) document.getElementById("rc-prev-potong").textContent = potongTot + " pcs";
+          if (document.getElementById("rc-prev-total")) document.getElementById("rc-prev-total").textContent = formatRupiah(total);
+          if (document.getElementById("rc-prev-kondisi")) document.getElementById("rc-prev-kondisi").textContent = `${d.kondisiJenis}${d.catatan ? " — " + d.catatan : ""}`;
+        };
+
+        ["inp-berat", "inp-kemeja", "inp-kaos", "inp-celana", "inp-lainnya", "inp-kondisi-jenis", "inp-catatan-kondisi"].forEach((id) => {
+          document.getElementById(id)?.addEventListener("input", updateLivePreview);
+          document.getElementById(id)?.addEventListener("change", updateLivePreview);
+        });
+
+        document.getElementById("form-penerimaan")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const db = getDB();
+          const pesanan = db.pesanan.find((p) => p.id_pesanan === state.adminPickPraId);
+          if (!pesanan) return;
+          const lay = db.layanan.find((l) => l.id_layanan === pesanan.id_layanan);
+
+          const berat = Number(document.getElementById("inp-berat").value);
+          const kemeja = Number(document.getElementById("inp-kemeja").value || 0);
+          const kaos = Number(document.getElementById("inp-kaos").value || 0);
+          const celana = Number(document.getElementById("inp-celana").value || 0);
+          const lainnya = Number(document.getElementById("inp-lainnya").value || 0);
+          const potong = kemeja + kaos + celana + lainnya;
+          const jenisKondisi = document.getElementById("inp-kondisi-jenis").value;
+          const catatan = document.getElementById("inp-catatan-kondisi").value.trim();
+
+          if (isNaN(berat) || berat <= 0 || berat > 100) { showToast("Berat cucian harus lebih dari 0 kg dan maksimal 100 kg.", "error"); return; }
+          if (potong <= 0) { showToast("Jumlah potong pakaian minimal 1 pcs (isi rincian Kemeja/Kaos/Celana/Lainnya).", "error"); return; }
+          if (!catatan) { showToast("Catatan kondisi pakaian wajib diisi sebelum menerbitkan E-Receipt (Pengendalian R3).", "error"); return; }
+
+          const parts = [];
+          if (kemeja > 0) parts.push(`Kemeja: ${kemeja}`);
+          if (kaos > 0) parts.push(`Kaos: ${kaos}`);
+          if (celana > 0) parts.push(`Celana: ${celana}`);
+          if (lainnya > 0) parts.push(`Lainnya: ${lainnya}`);
+
+          const now = new Date();
+          const est = addDaysLocal(now, lay.estimasi_hari);
+          const totalBiaya = Math.round(berat * lay.tarif_per_kg);
+          const newTxId = nextId(db.transaksi, "id_transaksi");
+          const newRcCode = nextSequenceCode(db.e_receipt, "nomor_receipt", "RC-");
+
+          db.transaksi.push({
+            id_transaksi: newTxId,
+            id_pesanan: pesanan.id_pesanan,
+            id_admin: sess.userId,
+            tgl_terima: localISODateTime(now),
+            berat_kg: berat,
+            jumlah_potong: potong,
+            detail_cucian: parts.join(", "),
+            estimasi_selesai: localISODateTime(est),
+            total_biaya: totalBiaya
+          });
+
+          db.e_receipt.push({
+            id_receipt: nextId(db.e_receipt, "id_receipt"),
+            id_transaksi: newTxId,
+            nomor_receipt: newRcCode,
+            tgl_terbit: localISODateTime(now),
+            catatan_kondisi: `${jenisKondisi} — ${catatan}`
+          });
+
+          pesanan.status_pesanan = "Diterima";
+          saveDB(db);
+
+          addAuditLog(`${sess.displayName} (Admin/Kasir)`, "Penerimaan & E-Receipt", `Pesanan #${pesanan.id_pesanan} diterima (${berat} kg, ${formatRupiah(totalBiaya)}) — ${newRcCode} terbit`);
+          state.penerimaanDraft = { berat: "", kemeja: 0, kaos: 0, celana: 0, lainnya: 0, kondisiJenis: "Normal", catatan: "" };
+          state.adminPickPraId = null;
+          showToast(`Penerimaan berhasil! E-Receipt ${newRcCode} telah diterbitkan.`);
+          render();
+          openEReceiptModal(pesanan.id_pesanan);
+        });
+      }
+
+      if (sess.role === "admin_kasir" && state.currentPage === "admin_penyerahan") {
+        document.getElementById("inp-serah-search")?.addEventListener("input", (e) => {
+          state.adminSearchQuery = e.target.value;
+          state.adminSerahId = null;
+          render();
+          const inp = document.getElementById("inp-serah-search");
+          if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+        });
+
+        document.getElementById("sel-serah-order")?.addEventListener("change", (e) => {
+          state.adminSerahId = Number(e.target.value);
+          state.serahChecks = { tas: false, potong: false, kondisi: false };
+          render();
+        });
+
+        document.getElementById("chk-tas")?.addEventListener("change", (e) => (state.serahChecks.tas = e.target.checked));
+        document.getElementById("chk-potong")?.addEventListener("change", (e) => (state.serahChecks.potong = e.target.checked));
+        document.getElementById("chk-kondisi")?.addEventListener("change", (e) => (state.serahChecks.kondisi = e.target.checked));
+
+        document.getElementById("form-serah-bayar")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!state.serahChecks.tas || !state.serahChecks.potong || !state.serahChecks.kondisi) {
+            showToast("Lengkapi seluruh checklist Pemeriksaan Bersama Pelanggan terlebih dahulu (Pengendalian R5).", "error");
+            return;
+          }
+          const db = getDB();
+          const pesanan = db.pesanan.find((p) => p.id_pesanan === state.adminSerahId);
+          if (!pesanan || pesanan.status_pesanan !== "Siap diserahkan") { showToast("Pesanan belum berstatus Siap diserahkan.", "error"); return; }
+          const tx = db.transaksi.find((t) => t.id_pesanan === pesanan.id_pesanan);
+          const rc = db.e_receipt.find((r) => r.id_transaksi === tx.id_transaksi);
+          if (db.pembayaran.some((pm) => pm.id_transaksi === tx.id_transaksi)) { showToast("Transaksi ini sudah memiliki pembayaran.", "error"); return; }
+
+          const jumlahBayar = Number(document.getElementById("inp-jumlah-bayar").value);
+          const metodeBayar = document.getElementById("inp-metode-bayar").value;
+          if (jumlahBayar !== Number(tx.total_biaya)) {
+            showToast(`Nominal bayar harus sama persis dengan tagihan (${formatRupiah(tx.total_biaya)})! Pengendalian R7.`, "error");
+            return;
+          }
+
+          const nowStr = localISODateTime();
+          const nlCode = nextSequenceCode(db.pembayaran, "nomor_nota_lunas", "NL-");
+          db.pembayaran.push({
+            id_pembayaran: nextId(db.pembayaran, "id_pembayaran"),
+            id_transaksi: tx.id_transaksi,
+            id_admin: sess.userId,
+            tgl_bayar: nowStr,
+            jumlah_bayar: jumlahBayar,
+            metode_bayar: metodeBayar,
+            nomor_nota_lunas: nlCode
+          });
+
+          pesanan.status_pesanan = "Diserahkan";
+          pesanan.tgl_serah = nowStr;
+          saveDB(db);
+
+          addAuditLog(`${sess.displayName} (Admin/Kasir)`, "Pembayaran & Serah", `${rc?.nomor_receipt || "#" + pesanan.id_pesanan} lunas ${formatRupiah(jumlahBayar)} (${metodeBayar}, ${nlCode}) & diserahkan`);
+          state.lastPaidReceiptId = pesanan.id_pesanan;
+          state.adminSerahId = null;
+          state.serahChecks = { tas: false, potong: false, kondisi: false };
+          showToast(`Pembayaran tersimpan (${nlCode}) & cucian diserahkan!`);
+          render();
+        });
+      }
+
+      if (sess.role === "karyawan" && state.currentPage === "karyawan_tugas") {
+        document.querySelectorAll("[data-kry-pick]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.karyawanPickOrderId = Number(btn.dataset.kryPick);
+            render();
+          });
+        });
+
+        document.getElementById("btn-mulai-tahap")?.addEventListener("click", () => {
+          const form = document.getElementById("form-update-tahap");
+          const idPesanan = Number(form.dataset.pesananId);
+          const idTahap = Number(form.dataset.tahapId);
+          const db = getDB();
+          const p = db.pesanan.find((x) => x.id_pesanan === idPesanan);
+          const th = db.tahap.find((t) => t.id_tahap === idTahap);
+
+          if (!db.status_pengerjaan.some((s) => s.id_pesanan === idPesanan && s.id_tahap === idTahap)) {
+            db.status_pengerjaan.push({
+              id_status: nextId(db.status_pengerjaan, "id_status"),
+              id_pesanan: idPesanan,
+              id_tahap: idTahap,
+              id_karyawan: sess.userId,
+              status_tahap: "Proses",
+              kg_selesai: 0,
+              tgl_update: localISODateTime()
+            });
+          }
+          if (p && p.status_pesanan === "Diterima") p.status_pesanan = "Diproses";
+          saveDB(db);
+          addAuditLog(`${sess.displayName} (${sess.extra?.posisi})`, `Mulai Tahap ${th?.nama_tahap}`, `Pesanan #${idPesanan} tahap ${th?.nama_tahap} sedang diproses`);
+          showToast(`Tahap ${th?.nama_tahap} ditandai sedang diproses.`);
+          render();
+        });
+
+        document.getElementById("form-update-tahap")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const idPesanan = Number(e.target.dataset.pesananId);
+          const idTahap = Number(e.target.dataset.tahapId);
+          const kgSelesai = Number(document.getElementById("inp-kg-selesai").value);
+
+          const db = getDB();
+          const p = db.pesanan.find((x) => x.id_pesanan === idPesanan);
+          const tx = db.transaksi.find((t) => t.id_pesanan === idPesanan);
+          const th = db.tahap.find((t) => t.id_tahap === idTahap);
+          const rc = tx ? db.e_receipt.find((r) => r.id_transaksi === tx.id_transaksi) : null;
+
+          if (!tx || isNaN(kgSelesai) || kgSelesai <= 0 || kgSelesai > Number(tx.berat_kg)) {
+            showToast(`Kg selesai harus > 0 dan maksimal ${tx?.berat_kg} kg (Pengendalian R4).`, "error");
+            return;
+          }
+
+          const existingRow = db.status_pengerjaan.find((s) => s.id_pesanan === idPesanan && s.id_tahap === idTahap);
+          if (existingRow) {
+            existingRow.id_karyawan = sess.userId;
+            existingRow.status_tahap = "Selesai";
+            existingRow.kg_selesai = kgSelesai;
+            existingRow.tgl_update = localISODateTime();
+          } else {
+            db.status_pengerjaan.push({
+              id_status: nextId(db.status_pengerjaan, "id_status"),
+              id_pesanan: idPesanan,
+              id_tahap: idTahap,
+              id_karyawan: sess.userId,
+              status_tahap: "Selesai",
+              kg_selesai: kgSelesai,
+              tgl_update: localISODateTime()
+            });
+          }
+
+          p.status_pesanan = idTahap === 5 ? "Siap diserahkan" : "Diproses";
+          if (idTahap === 4) syncUpahFromStatus(db);
+
+          saveDB(db);
+          addAuditLog(`${sess.displayName} (${sess.extra?.posisi})`, `Selesai Tahap ${th?.nama_tahap}`, `${rc?.nomor_receipt || "#" + idPesanan} — ${th?.nama_tahap} selesai (${kgSelesai} kg)`);
+          showToast(`Tahap ${th?.nama_tahap} ditandai Selesai!`);
+          render();
+        });
+      }
+
+      if (sess.role === "pemilik" && state.currentPage === "pemilik_master") {
+        document.querySelectorAll("[data-master-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => { state.pemilikMasterTab = btn.dataset.masterTab; render(); });
+        });
+
+        document.getElementById("btn-new-layanan")?.addEventListener("click", () => { state.editLayananId = null; render(); });
+        document.getElementById("btn-cancel-layanan")?.addEventListener("click", () => { state.editLayananId = null; render(); });
+        document.querySelectorAll(".btn-edit-layanan").forEach((b) => {
+          b.addEventListener("click", () => { state.editLayananId = Number(b.dataset.id); render(); });
+        });
+
+        document.getElementById("form-layanan")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const db = getDB();
+          const nama = document.getElementById("lay-nama").value.trim();
+          const hari = Number(document.getElementById("lay-hari").value);
+          const tarif = Number(document.getElementById("lay-tarif").value);
+          if (state.editLayananId) {
+            const target = db.layanan.find((l) => l.id_layanan === state.editLayananId);
+            if (target) { target.nama_layanan = nama; target.estimasi_hari = hari; target.tarif_per_kg = tarif; }
+            state.editLayananId = null;
+            showToast("Data layanan diperbarui.");
+          } else {
+            db.layanan.push({ id_layanan: nextId(db.layanan, "id_layanan"), id_usaha: db.usaha[0].id_usaha, nama_layanan: nama, tarif_per_kg: tarif, estimasi_hari: hari });
+            showToast("Layanan baru ditambahkan.");
+          }
+          saveDB(db);
+          addAuditLog(`${sess.displayName} (Pemilik)`, "Ubah Master Layanan", `Layanan ${nama} (${hari} hari, ${formatRupiah(tarif)}/kg)`);
+          render();
+        });
+
+        document.getElementById("btn-new-karyawan")?.addEventListener("click", () => { state.editKaryawanId = null; render(); });
+        document.getElementById("btn-cancel-karyawan")?.addEventListener("click", () => { state.editKaryawanId = null; render(); });
+        document.querySelectorAll(".btn-edit-karyawan").forEach((b) => {
+          b.addEventListener("click", () => { state.editKaryawanId = Number(b.dataset.id); render(); });
+        });
+
+        document.querySelectorAll(".btn-toggle-karyawan").forEach((b) => {
+          b.addEventListener("click", () => {
+            const db = getDB();
+            const k = db.karyawan.find((x) => x.id_karyawan === Number(b.dataset.id));
+            if (k) { k.aktif = k.aktif === false; saveDB(db); showToast(`Akun ${k.nama_karyawan} ${k.aktif ? "diaktifkan" : "dinonaktifkan"}.`); render(); }
+          });
+        });
+
+        document.querySelectorAll(".btn-toggle-admin").forEach((b) => {
+          b.addEventListener("click", () => {
+            const db = getDB();
+            const a = db.admin_kasir.find((x) => x.id_admin === Number(b.dataset.id));
+            if (a) { a.aktif = a.aktif === false; saveDB(db); showToast(`Akun ${a.nama_admin} ${a.aktif ? "diaktifkan" : "dinonaktifkan"}.`); render(); }
+          });
+        });
+
+        document.getElementById("form-karyawan")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const db = getDB();
+          const nama = document.getElementById("kry-nama").value.trim();
+          const posisi = document.getElementById("kry-posisi").value;
+          const hp = document.getElementById("kry-hp").value.trim();
+          const upah = Number(document.getElementById("kry-upah").value);
+          const user = document.getElementById("kry-user").value.trim().toLowerCase();
+
+          if (!/^[0-9]{10,15}$/.test(hp)) { showToast("Nomor HP karyawan harus 10–15 digit angka.", "error"); return; }
+
+          if (state.editKaryawanId) {
+            const target = db.karyawan.find((k) => k.id_karyawan === state.editKaryawanId);
+            if (target) { target.nama_karyawan = nama; target.posisi = posisi; target.no_hp = hp; target.tarif_upah_per_kg = upah; }
+            state.editKaryawanId = null;
+            showToast("Data karyawan diperbarui.");
+          } else {
+            const pass = document.getElementById("kry-pass").value;
+            if (pass.length < 8 || !/[a-zA-Z]/.test(pass) || !/[0-9]/.test(pass)) { showToast("Kata sandi minimal 8 karakter kombinasi huruf dan angka.", "error"); return; }
+            if (
+              db.karyawan.some((k) => k.username.toLowerCase() === user) ||
+              db.admin_kasir.some((a) => a.username.toLowerCase() === user) ||
+              db.pemilik.some((p) => p.username.toLowerCase() === user)
+            ) { showToast("Username sudah dipakai akun lain.", "error"); return; }
+            db.karyawan.push({
+              id_karyawan: nextId(db.karyawan, "id_karyawan"),
+              id_usaha: db.usaha[0].id_usaha,
+              nama_karyawan: nama,
+              no_hp: hp,
+              tarif_upah_per_kg: upah,
+              username: user,
+              kata_sandi: hashPassword(pass),
+              posisi,
+              aktif: true
+            });
+            showToast("Karyawan baru ditambahkan.");
+          }
+          saveDB(db);
+          addAuditLog(`${sess.displayName} (Pemilik)`, "Ubah Master Karyawan", `Karyawan ${nama} (${posisi}, upah ${formatRupiah(upah)}/kg)`);
+          render();
+        });
+
+        document.getElementById("form-usaha")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const db = getDB();
+          db.usaha[0].nama_usaha = document.getElementById("ush-nama").value.trim();
+          db.usaha[0].no_telp = document.getElementById("ush-telp").value.trim();
+          db.usaha[0].alamat = document.getElementById("ush-alamat").value.trim();
+          saveDB(db);
+          showToast("Profil usaha berhasil diperbarui.");
+          render();
+        });
+      }
+
+      if (sess.role === "pemilik" && state.currentPage === "pemilik_beban_upah") {
+        document.getElementById("sel-upah-periode")?.addEventListener("change", (e) => {
+          state.upahPeriode = e.target.value;
+          render();
+        });
+
+        document.getElementById("form-beban")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const db = getDB();
+          const tgl = document.getElementById("beb-tgl").value;
+          const jenis = document.getElementById("beb-jenis").value;
+          const ket = document.getElementById("beb-ket").value.trim();
+          const jumlah = Number(document.getElementById("beb-jumlah").value);
+
+          if (!ket || isNaN(jumlah) || jumlah <= 0) { showToast("Keterangan/bukti dan jumlah beban (> 0) wajib diisi.", "error"); return; }
+
+          const isDup = db.beban_usaha.some((b) => b.tgl_beban === tgl && b.jenis_beban === jenis && Number(b.jumlah_beban) === jumlah);
+          if (isDup && !confirm("Peringatan Duplikat (Pengendalian R9): Sudah ada beban dengan tanggal, jenis, dan nominal yang sama. Tetap simpan?")) return;
+
+          db.beban_usaha.push({
+            id_beban: nextId(db.beban_usaha, "id_beban"),
+            id_usaha: db.usaha[0].id_usaha,
+            tgl_beban: tgl,
+            jenis_beban: jenis,
+            keterangan: ket,
+            jumlah_beban: jumlah
+          });
+          saveDB(db);
+          addAuditLog(`${sess.displayName} (Pemilik)`, "Catat Beban Usaha", `${jenis}: ${ket} (${formatRupiah(jumlah)})`);
+          showToast("Beban usaha berhasil dicatat.");
+          render();
+        });
+
+        document.querySelectorAll(".btn-bayar-upah").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const db = getDB();
+            const u = db.upah.find((x) => x.id_upah === Number(btn.dataset.upahId));
+            if (!u || u.status_bayar === "Dibayar") return;
+            const kry = db.karyawan.find((k) => k.id_karyawan === u.id_karyawan);
+            u.status_bayar = "Dibayar";
+            u.tanggal_bayar = localISODate();
+            saveDB(db);
+            addAuditLog(`${sess.displayName} (Pemilik)`, "Persetujuan & Bayar Upah", `Upah ${kry?.nama_karyawan} periode ${u.periode_upah} dibayar (${formatRupiah(u.total_upah)})`);
+            showToast(`Upah ${kry?.nama_karyawan} ditandai Dibayar dan dikunci.`);
+            render();
+          });
+        });
+      }
+
+      if (sess.role === "pemilik" && state.currentPage === "pemilik_laporan") {
+        document.getElementById("sel-laporan-periode")?.addEventListener("change", (e) => {
+          state.laporanPeriode = e.target.value;
+          render();
+        });
+        document.querySelectorAll("[data-lap-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.pemilikLaporanTab = btn.dataset.lapTab;
+            render();
+          });
+        });
+        document.getElementById("btn-print-laporan")?.addEventListener("click", () => {
+          addAuditLog(`${sess.displayName} (Pemilik)`, "Ekspor / Cetak Laporan", `Cetak laporan periode ${formatPeriodeLabel(state.laporanPeriode)}`);
+          window.print();
+        });
+      }
+    }
+
+    setInterval(() => {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (raw) {
+        const sess = JSON.parse(raw);
+        if (Date.now() - sess.lastActivity > SESSION_TIMEOUT_MS) {
+          logout("Sesi berakhir otomatis karena tidak aktif 15 menit.");
+        }
+      }
+    }, 30000);
+
+    document.getElementById("app").addEventListener("input", () => { formTouched = true; });
+    window.addEventListener("beforeunload", (e) => { if (dirty || pushing) e.preventDefault(); });
+
+    async function start() {
+      const app = document.getElementById("app");
+      try {
+        if (CLOUD) app.innerHTML = '<p style="padding:40px;text-align:center">Memuat data dari server…</p>';
+        await initCloud();
+        render();
+        if (CLOUD) setInterval(pull, SYNC_INTERVAL_MS);
+        else showToast("Mode lokal: Supabase belum dikonfigurasi.", "error");
+      } catch (e) {
+        console.error(e);
+        app.innerHTML = '<p style="padding:40px;text-align:center">Gagal terhubung ke server. Periksa URL, key, tabel Supabase, dan koneksi internet, lalu muat ulang.</p>';
+      }
+    }
+    start();
+  </script>
+</body>
+</html>
